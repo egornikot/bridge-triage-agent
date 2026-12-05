@@ -15,9 +15,11 @@ _load_dotenv()
 ROOT = Path(__file__).resolve().parent.parent
 # Path to the hackathon repo folder data/bridges (has bridges.sqlite and docs/)
 def _find_data():
-    if os.environ.get("BRIDGES_DIR"):
-        return Path(os.environ["BRIDGES_DIR"])
-    for c in (ROOT / "Grokathon" / "data" / "bridges", ROOT / "data" / "bridges", ROOT.parent / "Grokathon" / "data" / "bridges"):
+    for var in ("BRIDGES_DIR", "GROKATHON_DATA"):
+        if os.environ.get(var):
+            return Path(os.environ[var])
+    for c in (ROOT / "Grokathon" / "data" / "bridges", ROOT / "data" / "bridges", ROOT.parent / "Grokathon" / "data" / "bridges",
+              ROOT.parent.parent / "Grokathon" / "data" / "bridges"):
         if (c / "bridges.sqlite").exists():
             return c
     return ROOT / "Grokathon" / "data" / "bridges"

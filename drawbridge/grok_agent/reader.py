@@ -25,6 +25,7 @@ class Finding(BaseModel):
 class Report(BaseModel):
     file: str
     bridge: Optional[str] = None          # BR. DEPT. NO., e.g. B-16-061
+    bin: Optional[str] = None             # B.I.N., 3 chars; needed because one BR. DEPT. NO. can cover several structures
     structure_number: Optional[str] = None
     inspection_date: Optional[str] = None
     inspection_type: Optional[str] = None
@@ -82,6 +83,9 @@ def read_report(path, label: str = None, max_pages: int = 12) -> Report:
         msg = client.chat(messages, json_mode=True, model=model)
         data = json.loads(_strip_fences(msg["content"]))
         rep = Report(file=path.name, label=label, read_by=model or "Grok (cached)", scanned_pages=scanned, **_clean(data))
+        fm = re.match(r"([A-Z]-\d\d-\d{3})_(\w{3})_", path.name)
+        if fm:
+            rep.bridge, rep.bin = fm.group(1), fm.group(2)
     except client.Offline:
         rep = rules_parse(path, label)
         rep.scanned_pages = scanned
@@ -92,7 +96,7 @@ def _strip_fences(s):
     return re.sub(r"^```(?:json)?|```$", "", s.strip(), flags=re.M).strip()
 
 def _clean(d):
-    d = {k: v for k, v in d.items() if k in Report.model_fields and k not in ("file", "label", "read_by", "scanned_pages")}
+    d = {k: v for k, v in d.items() if k in Report.model_fields and k not in ("file", "label", "read_by", "scanned_pages", "bin")}
     fs = []
     for f in d.get("findings") or []:
         try:
@@ -126,22 +130,24 @@ def rules_parse(path: Path, label: str) -> Report:
     rep = Report(file=path.name, label=label, read_by="rules parser (offline, not Grok)")
     m = re.match(r"([A-Z]-\d\d-\d{3})_(\w{3})_(.+?)_(\w+)_(\d{4}-\d\d-\d\d)", path.name)
     if m:
-        rep.bridge, rep.inspection_type, rep.inspection_date = m.group(1), m.group(4), m.group(5)
+        rep.bridge, rep.bin, rep.inspection_type, rep.inspection_date = m.group(1), m.group(2), m.group(4), m.group(5)
     comps = "DECK|SUPER|SUB|CHANNEL|CULVERT|APPROACH|OTHER"
-    rx = re.compile(r"(?<!\d)(\d{1,2}) (" + comps + r") ?/ ?(.+?) ([\d,\.]+ ?(?:SF|LF|EA|CY|LS|SY|%|FT)) (" + "|".join(SEVS) + r") (" + "|".join(URGS) + r")")
+    rx = re.compile(r"(?<![\d.])(\d{1,2}) (" + comps + r") ?/ ?(.+?) ([\d,\.]+ ?(?:SF|LF|EA|CY|LS|SY|%|FT)) (" + "|".join(SEVS) + r") (" + "|".join(URGS) + r")")
     for i, page in enumerate(doc, start=1):
-        t = " ".join(page.get_text("text", sort=True).split())
-        if "DEFICIENCY SUMMARY" not in t and not rep.findings:
+        raw = page.get_text("text")             # reading order keeps wrapped descriptions together
+        if "DEFICIENCY SUMMARY" not in raw:
             continue
+        # drop the diagonal watermark: lines that are a single letter or "SYNTHETIC"/"NOT A REAL INSPECTION" fragments
+        lines = [l for l in raw.splitlines() if not re.fullmatch(r"\s*([A-Z]|-|SYNTHETIC|- NOT|NOT|A REAL INSPECTION)?\s*", l)]
+        t = " ".join(" ".join(lines).split())
         t = t.split("DEFICIENCY SUMMARY", 1)[-1].split("Severity: Minor", 1)[0]
-        t = re.sub(r"\bNOT\b|\bSYNTHETIC\b|\bA REAL INSPECTION\b", " ", t)
         for mm in rx.finditer(t):
             body = " ".join(mm.group(3).split())
             el = next((e for e in ELEMENTS if body.lower().startswith(e.lower())), body.split(" ")[0])
             desc = body[len(el):].strip()
             rep.findings.append(Finding(component=mm.group(2), element=el, description=desc, quantity=mm.group(4),
                                         severity=mm.group(5), urgency=mm.group(6), page=i,
-                                        quote=f"{el}: {desc} ({mm.group(4)}) {mm.group(5)} / {mm.group(6)}"))
+                                        quote=f"{el}: {desc}"))
     return rep
 
 def find_reports(bridge: str) -> list[Path]:

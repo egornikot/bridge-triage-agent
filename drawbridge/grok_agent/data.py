@@ -14,7 +14,7 @@ def _rows(sql, args=()):
     finally:
         con.close()
 
-def resolve(bridge: str):
+def resolve(bridge: str, strict: bool = False):
     """Accept 'B-16-061', 'B-16-061 4RM' or a structure number. Returns STRUCTURE_NUMBER_008 or None."""
     b = bridge.strip().upper()
     if re.fullmatch(r"[A-Z0-9]{15}", b):
@@ -25,7 +25,10 @@ def resolve(bridge: str):
     prefix = f"{m.group(1)}{m.group(2)}{m.group(3)}"
     rows = _rows("select STRUCTURE_NUMBER_008 s from derived_bridges where s like ?", (prefix + "%",))
     if m.group(4):
-        rows = [r for r in rows if r["s"][6:9] == m.group(4)] or rows
+        exact = [r for r in rows if r["s"][6:9] == m.group(4)]
+        if strict:
+            return exact[0]["s"] if exact else None   # never fall back to a sibling structure
+        rows = exact or rows
     return rows[0]["s"] if rows else None
 
 def bdept(sn: str) -> str:

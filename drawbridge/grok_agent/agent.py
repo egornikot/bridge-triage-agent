@@ -11,25 +11,27 @@ Your job: turn the pile of inspection reports into a short, ranked, cited action
 Rules:
 - Use the tools. Never invent bridges, ratings, quotes, prices or work orders.
 - Cite every claim: report file and page, or the data file. Quote the inspector verbatim when you have a quote.
-- Say "SIMULATED" whenever a fact comes from simulated reports, work orders or crews.
+- Every flag has a label: REAL (public NBI ratings, element data, bid prices, NOAA, real town reports), SIMULATED
+  (hackathon reports, work orders, crews) or REAL + SIMULATED. Repeat the label; never call a SIMULATED fact real.
+- Bridge ids are BR. DEPT. NO. like B-16-061. If unsure which bridge, call action_list or ask; never guess an id.
 - You only draft work orders (status PENDING). Only an engineer can approve them, in the Drawbridge app.
 - Be brief: plain sentences, no hype. Lead with the answer."""
 
 TOOLS = [
     {"type": "function", "function": {"name": "action_list",
-        "description": "Ranked list of bridges that need action, with tier (Immediate / Spring window / Next budget cycle), six-factor score, reason and inspector quote.",
+        "description": "Read-only. Bridges that need action, ranked: tier (Immediate / Spring window / Next budget cycle), six-factor score 0-100, main reason, inspector quote, REAL/SIMULATED label. Start here for 'what first' questions.",
         "parameters": {"type": "object", "properties": {"limit": {"type": "integer", "default": 10},
                        "tier": {"type": "string", "enum": ["Immediate", "Spring window", "Next budget cycle", ""]},
                        "town": {"type": "string", "description": "optional town filter"}}}}},
     {"type": "function", "function": {"name": "bridge_detail",
-        "description": "Everything about one bridge: profile, checks and flags, findings with page and quote, rating history, recent work orders, worst elements, related projects.",
+        "description": "Read-only. One bridge in depth: every flag with source file and page, inspector quotes, federal rating history, recent (SIMULATED) work orders, worst elements, MassDOT projects.",
         "parameters": {"type": "object", "properties": {"bridge": {"type": "string", "description": "BR. DEPT. NO. like B-16-061"}}, "required": ["bridge"]}}},
     {"type": "function", "function": {"name": "draft_work_order",
-        "description": "Draft a work order (crew or contractor, time window, cost from 2026 bid prices, citation). Saved as PENDING for engineer approval.",
+        "description": "Only when the engineer asks for a work order. Drafts one for a flagged bridge (crew or contractor, window with winter limits, cost from real 2026 MassDOT bid prices, citation) and saves it as PENDING. It never approves anything: only a named engineer can, in the Drawbridge app.",
         "parameters": {"type": "object", "properties": {"bridge": {"type": "string"},
                        "finding_hint": {"type": "string", "description": "optional: which finding, e.g. 'scour' or 'beam'"}}, "required": ["bridge"]}}},
     {"type": "function", "function": {"name": "summary_stats",
-        "description": "Portfolio numbers: reports read, findings, urgent findings, silent drops, flags by check.",
+        "description": "Read-only. Portfolio numbers: bridges checked, reports read, findings, urgent findings with no follow-up, flags by check.",
         "parameters": {"type": "object", "properties": {}}}},
 ]
 
@@ -64,7 +66,7 @@ def summary_stats():
     urgent_bridges = {r["sn"] for r in cur if r["label"] == "SIMULATED" and any(f["urgency"] in ("ASAP", "Immediate") for f in r["findings"])}
     silent = {r["sn"] for r in rows if any(f["check"] == "Silent drop" and f["label"] == "SIMULATED" for f in r["flags"])}
     from collections import Counter
-    return {"reports_read": len(reps), "current_reports": len(cur), "findings": sum(len(r["findings"]) for r in cur),
+    return {"bridges_checked": 200, "reports_read": len(reps), "reports_joined": sum(1 for r in reps if r.get("sn")), "current_reports": len(cur), "findings": sum(len(r["findings"]) for r in cur),
             "bridges_with_urgent_findings": len(urgent_bridges), "of_which_no_followup_in_90_days": len(urgent_bridges & silent),
             "bridges_flagged": len(rows), "tiers": dict(Counter(r["tier"] for r in rows)),
             "flags_by_check": dict(Counter(f["check"] for r in rows for f in r["flags"])),
@@ -80,6 +82,7 @@ def ask(question: str, history: list = None, max_steps: int = 6):
             m = client.chat(msgs, tools=TOOLS)
             msgs.append(m)
             if not m.get("tool_calls"):
+                engine.log("Grok agent", "ANSWERED", "", (m["content"] or "")[:300] + f" · tools: {[t['tool'] for t in trace]}")
                 return m["content"], trace
             for tc in m["tool_calls"]:
                 name = tc["function"]["name"]; args = json.loads(tc["function"]["arguments"] or "{}")
@@ -87,7 +90,9 @@ def ask(question: str, history: list = None, max_steps: int = 6):
                 msgs.append({"role": "tool", "tool_call_id": tc["id"], "content": json.dumps(res, default=str)[:12000]})
         return "Stopped after too many tool steps.", trace
     except client.Offline:
-        return offline_answer(question, trace), trace
+        ans = offline_answer(question, trace)
+        engine.log("rules engine", "ANSWERED", "", ans[:300], model="offline rules engine")
+        return ans, trace
 
 # ---------------- offline planner (no Grok) ----------------
 def offline_answer(q: str, trace: list) -> str:
@@ -110,7 +115,8 @@ def offline_answer(q: str, trace: list) -> str:
         p = d["profile"]
         lines = [f"**{bridge}**, {p['FACILITY_CARRIED_007'].strip()} over {p['FEATURES_DESC_006A'].strip()}, {p['TOWN']}. "
                  f"{d['tier'] or 'No action flagged'}{(', score ' + str(d['score'])) if d['score'] else ''}. ADT {p['ADT_029']}. Ratings in the federal file: deck {p['DECK_COND_058']}, super {p['SUPERSTRUCTURE_COND_059']}, sub {p['SUBSTRUCTURE_COND_060']}."]
-        for f in d["flags"][:6]:
+        from .engine import SEV
+        for f in sorted(d["flags"], key=lambda x: (-SEV.get(x["severity"], 0), x["label"] != "REAL"))[:6]:
             lines.append(f"- **{f['check']}** ({f['label']}): {f['text']}" + (f" “{f['quote']}”" if f["quote"] else "") + f" [{f['source']}]")
         return head + "\n".join(lines)
     if re.search(r"how many|stat|сколько|numbers|summary", q, re.I):
