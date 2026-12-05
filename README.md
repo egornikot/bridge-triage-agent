@@ -1,51 +1,89 @@
-# Bridge Triage Agent
+<p align="center"><img src="docs/logo.svg" width="72" alt="Drawbridge logo"></p>
+<h1 align="center">Drawbridge</h1>
+<p align="center"><b>Raise it before it breaks.</b><br>A Grok agent that turns the pile of bridge inspection reports into the few decisions a MassDOT engineer has to make today, with the evidence attached.</p>
+<p align="center">Grok Bot Hackathon: Massachusetts Infrastructure · Bridges track · Dec 5, 2026<br>Hosted by <a href="https://www.enlaye.com">Enlaye</a> and La French Tech Boston, sponsored by Grok Bot · Team <b>Proxima</b></p>
 
-**Grok Bot Hackathon: Massachusetts Infrastructure, Bridges track (Dec 5, 2026)**
+<p align="center"><img src="drawbridge/screenshots/1-briefing.png" width="900" alt="Drawbridge briefing"></p>
 
-MassDOT's problem: *inspection reports pile up faster than engineers can act on them.*
+> Hackathon exercise with public data and organizer-provided mock data. Not an official MassDOT inspection, rating or work order.
 
-This agent reads every bridge inspection report (including scanned ones), remembers each bridge's history,
-catches findings nobody acted on, ranks what to fix first on six factors, and drafts work orders that an
-engineer approves. Grok reads; plain Python rules make the safety decisions.
+## The problem
 
-## How it works
-1. **Read**: digital PDFs as text, scanned PDFs with Grok vision. Each finding keeps its page and quote.
-2. **Remember**: compare with the prior-cycle report and 1992–2025 rating history.
-3. **Check** (`agent/checks.py`):
-   - **Silent drop**: ASAP/Immediate or Severe/Critical finding with no work order since the report that could fix it.
-   - **A**: a component rating dropped in the last 10 years, no repair work order on that component since.
-   - **B** (phantom closure): a repair work order was closed and the next rating on that component still fell.
-   - **C**: county flood in the last two years, bridge over water with scour/channel risk, no debris or shoring work order since.
-   - **Words vs rating**: inspector calls a component Critical/Severe while it is rated Fair or better.
-   - **Data freshness**: report contradicts the federal file, file lags the report, rerating requested, inspection overdue,
-     or the report requires a weight-limit posting the federal file does not show (this one forces the Immediate tier).
-4. **Rank**: severity, deterioration, storms/scour (incl. live USGS gauges), traffic/detour, crew and season, cost and funding.
-5. **Act**: draft work order with crew or contractor, timing window and cost; engineer approves; audit log.
+MassDOT owns thousands of bridges. Each one is inspected at least every two years, and each inspection is a PDF, some of them scans.
+**Reports pile up faster than engineers can act on them.** An urgent finding can sit on page 3 of a PDF while the bridge carries 66,000 vehicles a day,
+and a bridge rated "Fair" can hide a beam with severe section loss. Missing one costs more than money: closures, detours and delayed projects.
 
-## Run
-```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-export XAI_API_KEY=...                               # Windows: setx XAI_API_KEY "..."
-git clone --depth 1 https://github.com/Enlaye/Grokathon.git ../Grokathon
-streamlit run app/main.py
+In the hackathon data alone:
+
+| | |
+|---|---|
+| **200** real Massachusetts bridges, ratings since 1992 | public data (NBI) |
+| **99** inspection reports read, **310** findings with page and quote | mock data + 6 real town reports |
+| **24 of 25** bridges with urgent findings got no matching work order within 90 days | mock work orders |
+| **11** bridges whose federal rating collapsed, **25** "Fair" bridges hiding decay | public data |
+
+## Who it is for and what it does
+
+The user is the **District Bridge Engineer**. Every morning Drawbridge gives them an inbox, most urgent first:
+
+1. **Grok reads every report**, scans included (Grok vision). Each finding keeps its page and the inspector's words; quotes that are not on the page are dropped.
+2. **Drawbridge checks every bridge** against 33 years of federal ratings, element condition, storms, live weather alerts and stream gauges, and the work orders that followed.
+3. **For each bridge the engineer gets** Grok's brief, a recommended action and the evidence: the quote with a highlighted crop of the PDF page, photos, the rating history, the bridge profile (traffic, trucks, age, material, detour, last inspection, federal cost estimate) and the six ranking factors by name.
+4. **The engineer decides in one click**: Approve repair, Send inspector, Request load rating, Defer to spring, or Not needed. Or **Ask Grok** about that bridge first.
+5. **Everything is signed and logged**: who, when, which model, which rules version and which data. Approved repairs export as work orders (crew, window with winter limits, cost from real 2026 MassDOT bid prices).
+
+Grok reads and explains; plain Python rules make the safety calls; a named engineer decides.
+
+## Grok and Grok Bot
+
+| | |
+|---|---|
+| **Grok API** (`grok_agent/client.py`) | text model reads digital reports, vision model reads scans, tool-calling agent answers questions about any bridge. Every call is cached so the demo never waits on the network. |
+| **Grok Bot via MCP** (`grok_agent/mcp_server.py`) | the same tools exposed to Grok Bot: `action_list`, `bridge_detail`, `pending_approvals`, `summary_stats` (read-only) and `draft_work_order` (off by default, PENDING only, 10 per hour). Every call is audited. |
+
+## The data, and how we handle it
+
+| Source | Label in the app | Used for |
+|---|---|---|
+| National Bridge Inventory 2025 + rating history 1992–2025, element condition (organizers' `DERIVED_*`) | public data | profile, rating collapse, hidden decay, traffic, detour |
+| MassDOT 2026 bid prices, MassDOT projects | public data | repair cost, funded projects |
+| NOAA storm events, NWS live alerts (api.weather.gov), USGS stream gauges | public data | storm and scour exposure |
+| Real town inspection reports (Ashfield, Pittsfield, Plymouth) and their photos | public data | findings, re-rating requests, photos |
+| Inspection reports, scanned reports, work orders, crew calendars (organizers' `SIMULATED_*`) | mock data | findings, follow-up checks, scheduling |
+
+What makes it trustworthy:
+
+- **Every claim points to a page.** Quotes are verified against the PDF text; the app links to the exact page.
+- **The right bridge.** One bridge number can cover several structures, so reports are joined on BR. DEPT. NO. + B.I.N., and rating history on the structure number used each year.
+- **Public and mock data never mix silently.** Every flag, card and audit row carries its label.
+- **All 200 bridges, not only those with a PDF.** Rating collapse and hidden decay come from public federal data.
+- **Grok Bot gets tools, not the keys.** Read-only by default; drafts are PENDING until a named engineer signs.
+
+## Run it
+
+```bat
+cd drawbridge
+run.bat
 ```
 
-## Data
-Uses the organizers' dataset ([Enlaye/Grokathon](https://github.com/Enlaye/Grokathon), `data/bridges/`) plus public
-MassDOT bridge and project layers and the USGS Water Data API.
-Every result is labelled in the app: PUBLIC (real records: MassDOT layers, NOAA, USGS, Ashfield reports),
-DERIVED (organizers' processed real data: bridge file, rating history, elements, 2026 bid prices) or SIMULATED
-(synthetic reports, work orders, crews). The `drawbridge/` folder is a teammate's parallel build with a Grok
-tool-calling chat and its own MCP server.
+`run.bat` creates a virtual environment, installs `requirements.txt`, clones the hackathon data ([Enlaye/Grokathon](https://github.com/Enlaye/Grokathon)) and opens the app at http://localhost:8501.
+On macOS or Linux: `pip install -r requirements.txt`, clone Grokathon into `drawbridge/Grokathon`, then `streamlit run app.py`.
 
-> **Disclaimer:** Hackathon exercise using public and simulated data. Not an official MassDOT inspection or work order.
-> Simulated findings are not real conditions of real bridges.
+- **Grok:** put your key in `drawbridge/.env` as `XAI_API_KEY=...`, then `python -m grok_agent.prepare` (reads the scans with Grok vision and pre-warms the answers). Without a key the app runs on cached reads and the rules engine, and says so.
+- **Photos:** `python -m grok_agent.photos 30` downloads aerial images and public photos for the top 30 bridges.
+- **Grok Bot:** `run_mcp.bat` starts the MCP server on `http://localhost:8000/mcp`; expose it with `cloudflared tunnel --url http://localhost:8000` and add the `/mcp` URL in Grok Bot as a custom server.
+- **Clean demo:** `python -m grok_agent.reset_demo` clears decisions (backs up first).
 
-## Demo screenshots
+## Repository
 
-| Action list | Bridge detail | Draft work order |
-|---|---|---|
-| ![](docs/screenshots/1_action_list.png) | ![](docs/screenshots/2_bridge_detail.png) | ![](docs/screenshots/3_work_order.png) |
+| Path | What |
+|---|---|
+| `index.html` | start here: demo video, deck and a link to the live app |
+| `drawbridge/` | the product: Streamlit app, Grok agent, MCP server |
+| `deck/` | the pitch deck |
+| `docs/demo/` | 60-second demo video |
+| `egor-agent/` | Egor's first prototype (triage checks and a separate Streamlit UI), kept for reference |
 
-Run without a Grok key: the digital reports are parsed directly, scans use their digital twin, and the real Ashfield report uses a hand-verified cached extraction (`data/seeds/`). Set `XAI_API_KEY` and run `python -m agent.extract --refresh` to re-read scans and town reports with Grok.
+## Team Proxima
+
+Vladimir Putkov · Egor Nikotin · Elena Riazanova

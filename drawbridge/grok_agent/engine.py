@@ -3,9 +3,8 @@
 Grok reads (reader.py). Plain Python makes the safety calls here, so every flag is reproducible
 and cites its source rows. Simulated inputs stay labelled SIMULATED all the way to the UI.
 """
-import json, math, re, sqlite3, time
+import json, math, re, sqlite3
 from datetime import date, datetime, timedelta
-from pathlib import Path
 from . import config, data, reader
 from .public_reports import parse_public
 

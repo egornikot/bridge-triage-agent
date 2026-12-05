@@ -4,7 +4,7 @@ Same tool set is exposed to Grok Bot through mcp_server.py. Without a key the ag
 an offline planner over the same tools, and says so in every answer.
 """
 import json, re
-from . import client, engine, data
+from . import client, engine
 
 SYSTEM = """You are Drawbridge, an assistant for MassDOT and town bridge engineers.
 Your job: turn the pile of inspection reports into a short, ranked, cited action list the engineer can approve.
