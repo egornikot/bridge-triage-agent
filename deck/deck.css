@@ -169,3 +169,4 @@ html.print .progress { display: none; }
 .hist .ln { fill: none; stroke: #2f5f84; stroke-width: 3; }
 .hist .d { fill: var(--bg); stroke: #6f8bab; stroke-width: 3; } .hist .d5 { fill: var(--blue); } .hist .dh { fill: var(--hot); }
 .hist .sm { fill: var(--mute); font: 22px Geist, sans-serif; }
+.vs2 { grid-template-columns: 1fr 1.1fr; } .vs2 .no { font-size: 34px; } .vs2 .yes { font-size: 38px; } .vs2 > * { padding: 24px 0; }
