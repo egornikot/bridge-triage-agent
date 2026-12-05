@@ -82,9 +82,8 @@ On macOS or Linux: `pip install -r requirements.txt`, clone Grokathon into `draw
 |---|---|
 | `index.html` | start here: demo video, deck and a link to the live app |
 | `drawbridge/` | the product: Streamlit app, Grok agent, MCP server |
-| `deck/` | the pitch deck |
-| `docs/demo/` | 60-second demo video |
-| `egor-agent/` | Egor's first prototype (triage checks and a separate Streamlit UI), kept for reference |
+| `deck/` | the pitch deck; `deck/media/demo.mp4` is the 60-second demo video |
+| `docs/logo.svg` | logo |
 
 ## Team Proxima
 
