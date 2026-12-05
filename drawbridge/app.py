@@ -131,6 +131,7 @@ div[role="radiogroup"] label > div:first-child{display:none}
 .block-container{max-width:1720px!important;padding:0 2rem 4rem!important}
 .topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 4px 14px;margin:0 0 18px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:20px;color:#fff;letter-spacing:-.02em}
+.disc{font-family:"Geist Mono";font-size:11px;color:var(--mute);text-align:center;line-height:1.6}
 .acct{display:flex;align-items:center;gap:12px}.who2{text-align:right}.nm2{color:#fff;font-weight:600;font-size:14.5px}.rl2{color:var(--mute);font-size:12.5px}
 .ava{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#1d6fa8,#4cb8f0);color:#fff;font-weight:650;display:flex;align-items:center;justify-content:center;font-size:13.5px}
 .navh{font-family:'Geist Mono';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:14px 4px 8px}
@@ -203,7 +204,7 @@ LOGO = """<svg width="30" height="30" viewBox="0 0 32 32" fill="none"><defs><lin
 ENG = st.session_state.setdefault("eng", "Demo Engineer, P.E.")
 initials = "".join(w[0] for w in ENG.replace(",", " ").split()[:2]).upper()
 st.markdown(f"""<div class="topbar"><div class="brand">{LOGO}<span>Drawbridge</span></div>
-<div class="acct"><div class="who2"><div class="nm2">{esc(ENG)}</div><div class="rl2">District Bridge Engineer · MassDOT District 6</div></div><div class="ava">{esc(initials)}</div></div></div>""", unsafe_allow_html=True)
+<div class="disc">Hackathon exercise · public data + organizer mock data · not an official MassDOT inspection or work order<br>AI: {('Grok ' + esc(model)) if live else 'Grok cached reads + rules engine (offline)'} · {esc(engine.RULES_VERSION)}</div><div class="acct"><div class="who2"><div class="nm2">{esc(ENG)}</div><div class="rl2">District Bridge Engineer · MassDOT District 6</div></div><div class="ava">{esc(initials)}</div></div></div>""", unsafe_allow_html=True)
 
 decided = {d["bridge"]: d for d in engine.decisions()}
 queue = [r for r in ROWS if r["bridge"] not in decided]
@@ -221,7 +222,7 @@ with nav:
     for key, label in [("ask", "Ask Grok"), ("data", "Data sources"), ("audit", "Audit trail")]:
         if st.button(label, key=f"nav_{key}", type="primary" if VIEW == key else "secondary", width="stretch"):
             st.session_state["view"] = key; st.rerun()
-    st.markdown(f"""<div class="navnote"><b>{STATS['reports_read']}</b> reports read overnight<br><b>200</b> bridges checked<br><b>{STATS['of_which_no_followup_in_90_days']}</b> urgent findings never acted on</div>""", unsafe_allow_html=True)
+    st.markdown(f"""<div class="navnote"><b>{STATS['reports_read']}</b> reports read overnight<br><b>200</b> bridges checked<br><b>{STATS['of_which_no_followup_in_90_days']}</b> urgent findings never acted on <i>(mock data)</i></div>""", unsafe_allow_html=True)
     with st.popover("Account", width="stretch"):
         new = st.text_input("Sign decisions as", value=ENG, help="Every decision is signed with this name in the audit trail.")
         if new != ENG and len(new.strip()) >= 5: st.session_state["eng"] = new.strip(); st.rerun()
@@ -340,9 +341,11 @@ def photos_for(bridge):
 
 def detail(r):
     top = r["primary"]; rec = recommend(r); ev = evidence(r); dec = decided.get(r["bridge"])
+    _raw = data.raw(r["sn"]); closed = (_raw.get("OPEN_CLOSED_POSTED_041") or "").strip() == "K"
+    closed_note = '<div class="body" style="color:#ff9b9b;margin-bottom:6px"><b>Closed to traffic</b> in the 2025 federal file. A load rating sets the repair and reopening plan.</div>' if closed else ""
     st.markdown(f"""<div class="dhead rise"><div class="meta2">{esc(r['bridge'])} · {esc(r['town'])} · {r['adt'] or '?':,} vehicles a day</div>
-<h1 class="dtitle">{esc(r['name'].title())}</h1><div>{tpill(r['tier'])}{pill(top['label'])}</div></div>
-<div class="brief rise" style="animation-delay:.08s"><div class="bh">{LOGO.replace('width="30" height="30"', 'width="22" height="22"')}<span>Grok's brief</span></div>
+<h1 class="dtitle">{esc(r['name'].title())}</h1><div>{tpill(r['tier'])}{pill(top['label'])}{'<span class="pill" style="color:#ff6b6b;border-color:rgba(255,107,107,.5)">Closed · NBI 2025</span>' if closed else ''}</div></div>
+<div class="brief rise" style="animation-delay:.08s"><div class="bh">{LOGO.replace('width="30" height="30"', 'width="22" height="22"')}<span>Finding · Drawbridge rules on public + mock data</span></div>{closed_note}
 <div class="body"><b style="color:#fff">{esc(top['check'])}.</b> {esc(top['text'])}</div>{src_link(top['source'])}
 <div class="best"><div class="k">Recommended</div><div class="v">{esc(engine.ACTIONS[rec][0])}</div><div class="w">Because {WHY[rec]}. Priority {r['score']}/100.</div></div></div>""", unsafe_allow_html=True)
     if dec:
@@ -350,16 +353,39 @@ def detail(r):
     else:
         cols = st.columns([1.25, 1.2, 1.1, 1.25, 1.05, 1.1])
         for c, key in zip(cols, ["repair", "inspect", "rating", "defer", "dismiss"]):
-            if c.button(BTN[key], key=f"{key}-{r['bridge']}", type="primary" if key == rec else "secondary", width="stretch", help=engine.ACTIONS[key][1]):
+            if c.button(BTN[key], key=f"{key}-{r['sn']}", type="primary" if key == rec else "secondary", width="stretch", help=engine.ACTIONS[key][1]):
+                if key == "repair":
+                    st.session_state["confirm"] = r["sn"]; st.rerun()
                 try:
-                    res = engine.act(r["bridge"], key, ENG)
+                    res = engine.act(f"{r['bridge']} {r['sn'][6:9]}", key, ENG)
                     st.session_state["toast"] = f"{res.get('action', key)} · {r['bridge']}" + (f" · due {res['due']}" if res.get("due") else "") + " · signed and logged"
                 except ValueError as e:
                     st.session_state["toast"] = str(e)
                 st.session_state.pop("sel", None); st.rerun()
-        if cols[5].button("✦ Ask Grok", key=f"ask-{r['bridge']}", width="stretch", help="Talk it through with Grok before you decide"):
-            st.session_state["ask_open"] = r["bridge"]
-    if st.session_state.get("ask_open") == r["bridge"]:
+        if cols[5].button("✦ Ask Grok", key=f"ask-{r['sn']}", width="stretch", help="Talk it through with Grok before you decide"):
+            st.session_state["ask_open"] = r["sn"]
+    if st.session_state.get("confirm") == r["sn"] and not dec:
+        wo = engine.draft_work_order(f"{r['bridge']} {r['sn'][6:9]}", requested_by=f"briefing · {ENG}")
+        with st.container(border=True):
+            if "error" in wo:
+                st.warning(wo["error"])
+            else:
+                lines = "".join(f"<tr><td>{esc(l['item'].title())}</td><td>{l['qty']:,} {esc(l['unit'])}</td><td>${l['unit_price']:,.0f}</td><td><b>${l['total']:,}</b></td></tr>" for l in wo["cost_lines"])
+                cost = "$" + format(wo["cost_total"], ",") if wo["cost_total"] else "no bid-price estimate"
+                st.markdown(f"""<div class="eyebrow">Review before you sign · work order draft</div><div class="title" style="margin-top:0">{esc(wo['title'])}</div>
+<div class="tiles" style="margin-top:10px"><div class="tile"><div class="k">Crew</div><div class="v">{esc(wo['crew'])}</div><div class="n">booked through {esc(wo['crew_booked_through'])} · mock data</div></div>
+<div class="tile"><div class="k">Window</div><div class="v">{esc(wo['window'])}</div><div class="n">{esc(wo['winter_note'] or 'no winter restriction')}</div></div>
+<div class="tile"><div class="k">Cost</div><div class="v">{cost}</div><div class="n">{esc(wo['cost_note'])}</div></div>
+<div class="tile"><div class="k">Cites</div><div class="v" style="font-size:15px">{esc(wo['cite'])}</div><div class="n">{esc(wo['flag_label'])}</div></div></div>
+<table style="width:100%;margin-top:10px;font-size:14px;color:#c9d4e2">{lines}</table>""", unsafe_allow_html=True)
+                k1, k2, _ = st.columns([1.3, 1, 3])
+                if k1.button(f"Sign as {ENG}", key=f"sign-{r['sn']}", type="primary", width="stretch"):
+                    res = engine.act(f"{r['bridge']} {r['sn'][6:9]}", "repair", ENG)
+                    st.session_state["toast"] = f"Work order signed · {r['bridge']}" + (f" · starts {res['due']}" if res.get("due") else "")
+                    st.session_state.pop("confirm", None); st.session_state.pop("sel", None); st.rerun()
+                if k2.button("Cancel", key=f"cancel-{r['sn']}", width="stretch"):
+                    st.session_state.pop("confirm", None); st.rerun()
+    if st.session_state.get("ask_open") == r["sn"]:
         with st.container(border=True):
             cache = st.session_state.setdefault("ask_cache", {})
             if r["bridge"] not in cache:
@@ -368,7 +394,7 @@ def detail(r):
                     except Exception: cache[r["bridge"]] = (agent.offline_answer(r["bridge"], []), [])
             a, tr = cache[r["bridge"]]
             st.markdown(plain(a))
-            fq = st.text_input("Follow-up", key=f"fq-{r['bridge']}", placeholder=f"Ask Grok anything about {r['bridge']}…", label_visibility="collapsed")
+            fq = st.text_input("Follow-up", key=f"fq-{r['sn']}", placeholder=f"Ask Grok anything about {r['bridge']}…", label_visibility="collapsed")
             if fq:
                 k2 = r["bridge"] + "|" + fq
                 if k2 not in cache:
@@ -400,6 +426,10 @@ def detail(r):
                 st.markdown('<div class="src">No inspector quote for this bridge: the flag comes from the federal rating record.</div>', unsafe_allow_html=True)
         with e2:
             st.markdown(rating_story(r["sn"]), unsafe_allow_html=True)
+            for rep in [x for x in REPORTS if x.get("sn") == r["sn"] and (x.get("scan_read") or {}).get("findings")][:1]:
+                sr = rep["scan_read"]
+                rows_ = "".join(f'<div class="ev"><span class="evk">p.{esc(f.get("page"))}</span><div><div class="evt">{esc(f.get("element"))} · {esc(f.get("severity"))}</div><div class="src">“{esc(f.get("quote"))}”</div></div></div>' for f in sr["findings"][:5])
+                st.markdown(f'<div class="src" style="margin:14px 0 6px">Scanned copy read by Grok vision ({esc(sr.get("read_by"))}) · {len(sr["findings"])} findings · mock data</div>{rows_}', unsafe_allow_html=True)
     with t_pf: st.markdown(passport_html(r["sn"]), unsafe_allow_html=True)
     with t_lv: st.markdown(live_html(r["sn"]), unsafe_allow_html=True)
     with t_hi: st.markdown(history_html(r), unsafe_allow_html=True)
@@ -414,13 +444,13 @@ if VIEW in TIERQ or VIEW == "decided":
             items = [r for r in items if not q or q.lower() in json.dumps(r).lower()]
             st.markdown(f'<div class="navh" style="margin-top:4px">{len(items)} bridges · most urgent first</div>', unsafe_allow_html=True)
             sel = st.session_state.get("sel")
-            if items and sel not in [r["bridge"] for r in items]: sel = items[0]["bridge"]
+            if items and sel not in [r["sn"] for r in items]: sel = items[0]["sn"]
             for r in items[:14]:
                 lab = f"**{r['bridge']}** · {r['town']}  \n{r['primary']['check']}"
-                if st.button(lab, key=f"row_{r['bridge']}", type="primary" if r["bridge"] == sel else "secondary", width="stretch"):
-                    st.session_state["sel"] = r["bridge"]; st.session_state.pop("ask_open", None); st.rerun()
+                if st.button(lab, key=f"row_{r['sn']}", type="primary" if r["sn"] == sel else "secondary", width="stretch"):
+                    st.session_state["sel"] = r["sn"]; st.session_state.pop("ask_open", None); st.session_state.pop("confirm", None); st.rerun()
         with det:
-            pick = next((r for r in items if r["bridge"] == sel), None)
+            pick = next((r for r in items if r["sn"] == sel), None)
             if pick: detail(pick)
             else: st.markdown('<div class="brief">Nothing left here. Every decision is in the audit trail.</div>', unsafe_allow_html=True)
 if st.session_state.get("toast"):

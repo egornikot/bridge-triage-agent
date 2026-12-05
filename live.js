@@ -1,6 +1,6 @@
 // The one place to set the live demo link. Used by index.html and deck/index.html.
 // When the hosted app is ready, replace the URL below (or open any page with ?live=https://...).
-window.DRAWBRIDGE_LIVE_URL = "http://localhost:8501";
+window.DRAWBRIDGE_LIVE_URL = "https://egornikot-bridge-triage-agent-drawbridgeapp-hk9qjx.streamlit.app/";
 (function () {
   var q = new URLSearchParams(location.search).get("live");
   if (q && /^https?:\/\//.test(q)) window.DRAWBRIDGE_LIVE_URL = q;

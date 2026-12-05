@@ -103,7 +103,7 @@ def checks_for(sn: str, reports: list[dict]) -> list[dict]:
                     later = data.work_orders(sn, d0.isoformat() if d0 else "")
                     flags.append(_flag("Silent drop", f["severity"],
                         f"{f['element']}: {f['severity']} / {f['urgency']} finding ({r.get('inspection_date')}). No emergency, shoring, posting or structural work order within 90 days; "
-                        f"{len(later)} work orders since, all routine: {', '.join(sorted({w['WORK_TYPE'] for w in later})[:3]) or 'none'}.",
+                        f"{len(later)} work orders since, none of them emergency, shoring, posting or structural: {', '.join(sorted({w['WORK_TYPE'] for w in later})[:3]) or 'none'}.",
                         f"{r['file']} p.{f['page']} + SIMULATED_work_orders.csv", prov(r["label"], "SIMULATED"),
                         f["element"], f["component"], f["quote"]))
     # Data freshness: the inspector's report vs the federal file (both real for the town reports)
@@ -327,6 +327,11 @@ def draft_work_order(bridge: str, finding_hint: str = "", requested_by: str = "a
                 u = float(c[0]["low_bid_unit"] or c[0]["office_estimate_unit"] or 0)
                 lines.append({"item": c[0]["item_description"], "bid_item": c[0]["item_no"], "qty": qty, "unit": unit,
                               "unit_price": u, "total": round(u * qty), "source": f"2026 MassDOT bid tab, project {c[0]['project_id']} (DERIVED)"})
+    if rerating:  # a load rating is engineering work, not a construction crew
+        crew = {"CREW": "Load rating engineer (consultant)", "CAN_DO": "load rating and posting analysis", "BOOKED_THROUGH": "—"}
+        start = TODAY + timedelta(days=7 if immediate else 30)
+        window = f"{start.isoformat()} to {(start + timedelta(days=21)).isoformat()}"
+        sch = dict(sch, winter=False)
     wo = {"draft_id": f"DRAFT-{p['BDEPT']}-{datetime.now().strftime('%H%M%S%f')[:9]}", "bridge": p["BDEPT"], "sn": p["STRUCTURE_NUMBER_008"],
           "town": p.get("TOWN"), "title": _title(flag), "tier": rank["tier"],
           "crew": crew["CREW"] if crew else "TBD", "crew_note": (crew or {}).get("CAN_DO", ""),
@@ -432,7 +437,7 @@ def export_rows(status="APPROVED") -> list[dict]:
 
 # ---------------- engineer decisions (the briefing inbox) ----------------
 ACTIONS = {
-    "repair":   ("Approve repair", "Drafts the work order (crew, window, 2026 bid prices) and signs it."),
+    "repair":   ("Approve repair", "Shows the work order draft (crew, window, 2026 bid prices) for review; you sign it."),
     "inspect":  ("Send inspector", "Field visit to confirm the finding before money is committed."),
     "rating":   ("Request load rating", "Asks the load rating unit to check if a posting is needed."),
     "defer":    ("Defer to spring", "Moves it to the April 1 construction window and re-checks then."),
