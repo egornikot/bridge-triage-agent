@@ -126,3 +126,25 @@ html.print .progress { display: none; }
 .hist .hotL { stroke: var(--hot); stroke-width: 2; stroke-dasharray: 4 6; }
 .foot a.live { color: var(--bg); background: linear-gradient(180deg,#fff,#cfeafb); padding: 12px 22px; border-radius: 12px; text-decoration: none; font-weight: 600; letter-spacing: .06em; }
 @media print { .foot a.live { display: none; } }
+/* pilot slide */
+.pilot { display: grid; grid-template-columns: 980px 1fr; gap: 60px; top: 300px !important; align-items: start; }
+.pmap { width: 980px; height: 616px; display: block; }
+.pmap .t0 { fill: #223047; } .pmap .t1 { fill: var(--deep); } .pmap .t2 { fill: var(--blue); }
+.pfacts p { font-size: 30px; line-height: 1.3; color: var(--body); padding: 18px 0; border-bottom: 1px solid var(--line); }
+.pfacts b { display: block; font-size: 72px; font-weight: 500; letter-spacing: -.03em; color: var(--ink); line-height: 1.05; }
+.pfacts p b + * { display: inline; }
+.who { position: absolute; left: 1180px; right: 140px; top: 830px; display: grid; gap: 6px; }
+.who p { font-size: 22px; color: var(--body); line-height: 1.35; }
+.who span { display: inline-block; width: 110px; font-family: "Geist Mono", monospace; font-size: 19px; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+/* v17 */
+.flow5 .who2 { font-family: "Geist Mono", monospace; font-size: 19px; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-top: 12px; }
+.os3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.os3 > div { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 36px 38px; }
+.audit { margin-top: 36px; border-left: 4px solid var(--hot); padding: 8px 0 8px 26px; font-size: 30px; line-height: 1.35; color: var(--ink); }
+.audit span { display: block; font-family: "Geist Mono", monospace; font-size: 19px; letter-spacing: .14em; text-transform: uppercase; color: var(--hot); margin-bottom: 6px; }
+.pilot { top: 290px !important; }
+.pwrap { position: relative; } .plab { position: absolute; left: 870px; top: 40px; font-family: "Geist Mono", monospace; font-size: 22px; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+.pfacts p { font-size: 26px; padding: 12px 0; } .pfacts b { font-size: 60px; }
+.who { top: 850px; } .who p { display: grid; grid-template-columns: 130px 1fr; }
+.plab { left: 560px; top: 10px; white-space: nowrap; }
+.plab { left: 370px; top: 40px; } .who { top: 740px; }
