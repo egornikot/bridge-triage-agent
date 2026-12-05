@@ -97,3 +97,29 @@ def search_bridges(town: str = "", max_rating: int = 9, limit: int = 20) -> list
                     LOWEST_RATING, BRIDGE_CONDITION from derived_bridges
                     where TOWN like ? and cast(LOWEST_RATING as int)<=? order by cast(LOWEST_RATING as int), cast(ADT_029 as int) desc
                     limit ?""", (f"%{town}%", max_rating, limit))
+
+KIND = {"1": "Concrete", "2": "Concrete, continuous", "3": "Steel", "4": "Steel, continuous", "5": "Prestressed concrete",
+        "6": "Prestressed concrete, continuous", "7": "Timber", "8": "Masonry", "9": "Aluminum / iron"}
+TYPE = {"01": "slab", "02": "multi-beam / stringer", "03": "girder and floorbeam", "04": "tee beam", "05": "box beams", "06": "box beam",
+        "07": "frame", "09": "deck truss", "10": "through truss", "11": "deck arch", "12": "through arch", "19": "culvert", "22": "channel beam"}
+POSTED = {"A": "Open, no restriction", "B": "Open, posting recommended", "D": "Open, temporary shoring", "E": "Open, temporary structure",
+          "P": "Posted for load", "R": "Posted, other restriction", "K": "Closed"}
+
+def passport(sn: str) -> dict:
+    """Plain-language bridge profile for the engineer, from the public 2025 NBI record."""
+    r = _rows("""select * from derived_bridges where STRUCTURE_NUMBER_008=?""", (sn,))
+    if not r: return {}
+    p = r[0]; g = lambda k: str(p.get(k) or "").strip()
+    insp = g("DATE_OF_INSPECT_090").zfill(4)
+    yr = g("YEAR_RECONSTRUCTED_106")
+    cost = g("TOTAL_IMP_COST_096")
+    return {
+        "traffic": f"{int(g('ADT_029') or 0):,} vehicles/day", "traffic_note": f"{g('PERCENT_ADT_TRUCK_109') or '?'}% trucks · {int(g('FUTURE_ADT_114') or 0):,} forecast {g('YEAR_OF_FUTURE_ADT_115')}",
+        "built": g("YEAR_BUILT_027"), "rebuilt": yr if yr not in ("", "0", "0000") else "never",
+        "material": KIND.get(g("STRUCTURE_KIND_043A"), "?"), "type": TYPE.get(g("STRUCTURE_TYPE_043B").zfill(2), "other"),
+        "size": f"{g('MAIN_UNIT_SPANS_045')} span(s) · {g('STRUCTURE_LEN_MT_049')} m long · {g('TRAFFIC_LANES_ON_028A')} lanes",
+        "detour": f"{g('DETOUR_KILOS_019')} km", "status": POSTED.get(g("OPEN_CLOSED_POSTED_041"), g("OPEN_CLOSED_POSTED_041")),
+        "load": (f"{g('OPERATING_RATING_064')} t operating rating" if g('OPERATING_RATING_064') not in ("", "0", "0.0") else "no load capacity on file"), "inspected": f"{insp[:2]}/20{insp[2:]}" if insp.isdigit() else "?",
+        "every": f"every {g('INSPECT_FREQ_MONTHS_091')} months", "carries": " ".join(g("FACILITY_CARRIED_007").split()),
+        "imp_cost": f"${int(cost) / 1000:,.1f}M" if cost.isdigit() and int(cost) > 0 else "—", "imp_year": g("YEAR_OF_IMP_097"),
+    }

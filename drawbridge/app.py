@@ -75,12 +75,26 @@ header[data-testid="stHeader"]{display:none} footer{display:none}
 .best .v{font-size:22px;font-weight:650;color:#fff;margin-top:2px}.best .w{font-size:14.5px;color:#c9d4e2;margin-top:2px}
 .rs{font-size:15px;color:#c9d4e2;padding:5px 0;border-bottom:1px solid var(--line)}.rs b{color:#fff}.rs span{color:var(--mute);font-size:12.5px}
 .rs .rn{display:inline-block;width:118px;color:var(--mute);font-size:13px}.rs em{font-style:normal;color:var(--hot);margin-left:10px;font-weight:600}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile .k{font-family:'Geist Mono';font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.tile .v{font-size:19px;font-weight:600;color:#fff;margin-top:4px;letter-spacing:-.01em}.tile .n{font-size:13px;color:var(--mute);margin-top:2px}
+.ev{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.evk{flex:0 0 96px;font-family:'Geist Mono';font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);padding-top:3px}
+.evt{color:#fff;font-size:14.5px}
+.fx{display:grid;grid-template-columns:200px 1fr 44px 52px;gap:10px;align-items:center;padding:7px 0;font-size:14.5px;color:#c9d4e2}
+.fb{height:8px;border-radius:8px;background:rgba(255,255,255,.06);overflow:hidden}.fb i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#1d6fa8,#4cb8f0);animation:grow 1s cubic-bezier(.2,.7,.2,1) both}
+.fx b{color:#fff;text-align:right}.fx em{font-style:normal;color:var(--mute);font-family:'Geist Mono';font-size:12px}
 .bar{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--deep),var(--blue));animation:grow 1.2s cubic-bezier(.2,.7,.2,1) both}
 .arg{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;height:100%}
 .arg h4{margin:4px 0 8px;font-size:19px}.arg p{color:#c9d4e2;font-size:15px;line-height:1.5;margin:0}
 .arg .ev{font-family:'Geist Mono';font-size:12px;color:var(--blue);margin-top:10px}
-div[data-baseweb="tab-list"]{gap:4px;border-bottom:1px solid var(--line)}
-button[data-baseweb="tab"] p{font-size:16.5px!important;font-weight:500}
+div[data-baseweb="tab-list"]{gap:6px;border-bottom:none;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:5px;width:fit-content}
+div[data-baseweb="tab-highlight"],div[data-baseweb="tab-border"]{display:none}
+button[data-baseweb="tab"]{border-radius:10px!important;padding:6px 14px!important;height:auto!important}
+button[data-baseweb="tab"][aria-selected="true"]{background:rgba(76,184,240,.16)!important}
+button[data-baseweb="tab"] p{font-size:15px!important;font-weight:500}
+.msg{backdrop-filter:blur(8px);background:linear-gradient(180deg,rgba(17,29,49,.92),rgba(13,22,38,.92))!important}
+.av{border-radius:50%!important;flex:0 0 34px!important;height:34px!important;font-size:15px!important}
 .stButton>button{border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#e7edf5;font-weight:500;transition:all .18s ease}
 .stButton>button:hover{border-color:var(--blue);color:#fff;transform:translateY(-1px);background:rgba(76,184,240,.08)}
 .stButton>button[kind="primary"]{background:linear-gradient(135deg,#ffffff,#bfe6ff);color:#060a12;border:none;font-weight:650}
@@ -191,6 +205,34 @@ def rating_story(sn):
     if not out: return ""
     return '<div class="src" style="margin:10px 0 4px">Federal condition ratings, 9 = excellent · public data</div>' + "".join(out)
 
+def passport_html(sn):
+    P = data.passport(sn)
+    if not P: return ""
+    tiles = [("Traffic", P["traffic"], P["traffic_note"]), ("Built", P["built"], "rebuilt " + P["rebuilt"]),
+             ("Structure", P["material"], P["type"]), ("Size", P["size"].split(" · ")[1], P["size"].split(" · ")[0] + " · " + P["size"].split(" · ")[2]),
+             ("Detour if closed", P["detour"], P["status"]), ("Last inspected", P["inspected"], P["every"] + " · " + P["load"]),
+             ("Federal improvement estimate", P["imp_cost"], "target year " + P["imp_year"]), ("Carries", P["carries"], "public NBI 2025 record")]
+    return '<div class="tiles">' + "".join(f'<div class="tile"><div class="k">{esc(k)}</div><div class="v">{esc(v)}</div><div class="n">{esc(n)}</div></div>' for k, v, n in tiles) + "</div>"
+
+def history_html(r):
+    out = []
+    for rep in sorted((x for x in REPORTS if x.get("sn") == r["sn"]), key=lambda x: x.get("inspection_date") or "", reverse=True)[:4]:
+        n = len(rep.get("findings") or [])
+        out.append(("Inspection", f'{esc(rep.get("inspection_date") or "")} · {esc((rep.get("inspection_type") or "").lower())} report', f'{n} findings · {esc(plain(rep["label"]))}'))
+    for w in data.work_orders(r["sn"])[-5:][::-1]:
+        out.append(("Work order", f'{esc(w["DATE_OPENED"])} · {esc(w["WORK_TYPE"])}', f'{esc(w["CATEGORY"])} · {esc(w["STATUS"])} · mock data'))
+    d = decided.get(r["bridge"])
+    if d: out.insert(0, ("Decision", f'{esc(engine.ACTIONS[d["action"]][0])}', esc(d["engineer"])))
+    if not out: return '<div class="src">No reports or work orders on file.</div>'
+    return "".join(f'<div class="ev"><span class="evk">{k}</span><div><div class="evt">{t}</div><div class="src">{n}</div></div></div>' for k, t, n in out) + rating_story(r["sn"])
+
+FACTOR_NAMES = {"severity": "Severity of the findings", "deterioration": "Condition getting worse", "storms_scour": "Storms and scour exposure",
+                "traffic_detour": "Traffic and detour length", "crew_season": "Crew wait and winter season", "cost_funding": "No funded project yet"}
+def factors_html(r):
+    rows = "".join(f'<div class="fx"><span>{FACTOR_NAMES.get(k, k)}</span><div class="fb"><i style="width:{max(3, int(v * 100))}%"></i></div><b>{v:.2f}</b><em>× {engine.WEIGHTS.get(k, 0):.2f}</em></div>'
+                   for k, v in r["factors"].items())
+    return f'<div class="src" style="margin-bottom:8px">Six visible factors, 0–1, times their weight = score {r["score"]}/100. Critical findings always go first.</div>{rows}'
+
 BTN = {"repair": "✓ Approve repair", "inspect": "⌖ Send inspector", "rating": "⚖ Load rating", "defer": "◷ Defer to spring", "dismiss": "✕ Not needed"}
 with T[0]:
     st.markdown(f"""<div class="strip rise"><span><b>{STATS['reports_read']}</b> reports read</span><span><b>200</b> bridges checked on 33 years of federal ratings</span>
@@ -216,14 +258,21 @@ with T[0]:
 <div class="best"><div class="k">Best option</div><div class="v">{esc(engine.ACTIONS[rec][0])}</div><div class="w">Because {WHY[rec]}.</div></div>
 </div></div>""", unsafe_allow_html=True)
         with right:
-            st.markdown('<div class="eyebrow" style="margin-top:4px">Evidence</div>', unsafe_allow_html=True)
-            if ev:
-                rep, page, qf = ev
-                st.markdown(f'<div class="quote" style="margin-top:0">“{esc(qf["quote"])}”</div>', unsafe_allow_html=True)
-                img = page_crop(rep["path"], page, qf["quote"])
-                if img: st.image(img, width="stretch")
-                st.markdown(f'<div class="src">Inspector report, page {page}: <a href="{REPO_DOCS}{rep["path"]}#page={page}" target="_blank">{esc(rep["file"])}</a> · {esc(plain(rep["label"]))}</div>', unsafe_allow_html=True)
-            st.markdown(rating_story(r["sn"]), unsafe_allow_html=True)
+            t_ev, t_pf, t_hi, t_wh = st.tabs(["Evidence", "Bridge profile", "History", "Why it ranks here"])
+            with t_ev:
+                if ev:
+                    rep, page, qf = ev
+                    st.markdown(f'<div class="quote" style="margin-top:0">“{esc(qf["quote"])}”</div>', unsafe_allow_html=True)
+                    img = page_crop(rep["path"], page, qf["quote"])
+                    if img: st.image(img, width="stretch")
+                    st.markdown(f'<div class="src">Inspector report, page {page}: <a href="{REPO_DOCS}{rep["path"]}#page={page}" target="_blank">{esc(rep["file"])}</a> · {esc(plain(rep["label"]))}</div>', unsafe_allow_html=True)
+                st.markdown(rating_story(r["sn"]), unsafe_allow_html=True)
+            with t_pf:
+                st.markdown(passport_html(r["sn"]), unsafe_allow_html=True)
+            with t_hi:
+                st.markdown(history_html(r), unsafe_allow_html=True)
+            with t_wh:
+                st.markdown(factors_html(r), unsafe_allow_html=True)
         cols = st.columns([1.2, 1.1, 1.05, 1.15, 0.95, 1.05])
         for c, key in zip(cols, ["repair", "inspect", "rating", "defer", "dismiss"]):
             if c.button(BTN[key], key=f"{key}-{r['bridge']}", type="primary" if key == rec else "secondary", width="stretch", help=engine.ACTIONS[key][1]):
