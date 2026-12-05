@@ -1,0 +1,15 @@
+// The one place to set the live demo link. Used by index.html and deck/index.html.
+// When the hosted app is ready, replace the URL below (or open any page with ?live=https://...).
+window.DRAWBRIDGE_LIVE_URL = "http://localhost:8501";
+(function () {
+  var q = new URLSearchParams(location.search).get("live");
+  if (q && /^https?:\/\//.test(q)) window.DRAWBRIDGE_LIVE_URL = q;
+  function apply() {
+    var url = window.DRAWBRIDGE_LIVE_URL, host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    document.querySelectorAll("a[data-live]").forEach(function (a) {
+      a.href = url;
+      var l = a.querySelector("[data-live-host]"); if (l) l.textContent = host;
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply); else apply();
+})();

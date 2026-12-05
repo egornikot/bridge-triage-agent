@@ -27,8 +27,8 @@ code{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;background:r
   <div class="card"><div class="eye" style="margin-top:0">Demo · 60 seconds</div>
     <video src="deck/media/demo.mp4" controls playsinline preload="metadata"></video></div>
   <div>
-    <a class="btn primary" href="http://localhost:8501" target="_blank">Open the live app <span>localhost:8501 · start it with drawbridge\run.bat</span></a>
-    <a class="btn" href="deck/index.html" target="_blank">Open the pitch deck <span>2-minute story: problem, approach, data handling</span></a>
+    <a class="btn primary" href="deck/index.html" target="_blank">Open the presentation <span>deck with the demo video on slide 10 and a live-demo button</span></a>
+    <a class="btn" data-live href="http://localhost:8501" target="_blank">Open the live app <span data-live-host>localhost:8501</span></a>
     <a class="btn" href="README.md" target="_blank">Read the README <span>Data, how it works, Grok + Grok Bot MCP, how to run</span></a>
     <a class="btn" href="https://github.com/Enlaye/Grokathon" target="_blank">Hackathon data <span>Enlaye/Grokathon · data/bridges</span></a>
   </div>
@@ -36,4 +36,5 @@ code{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;background:r
 <div class="foot">Run locally: <code>cd drawbridge</code> then <code>run.bat</code> (Windows) or <code>streamlit run app.py</code>. Grok Bot connects through the MCP server: <code>run_mcp.bat</code>.<br>
 Hackathon exercise with public data and organizer-provided mock data. Not an official MassDOT inspection or work order.<br>
 Built by Vladimir Putkov, Egor Nikotin and Elena Riazanova for the Grok Bot Hackathon hosted by Enlaye and La French Tech Boston, Dec 5, 2026.</div>
-</div></body></html>
+</div><script src="live.js"></script>
+</body></html>
