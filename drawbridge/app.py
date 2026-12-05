@@ -181,7 +181,7 @@ def src_link(source):
     for r in REPORTS:
         if r["file"] in source:
             page = next((t[2:] for t in source.split() if t.startswith("p.") and t[2:].isdigit()), "1")
-            s = s.replace(esc(r["file"]), f'<a href="{REPO_DOCS}{r["path"]}#page={page}" target="_blank">{esc(r["file"])}</a>', 1)
+            s = s.replace(esc(r["file"]), f'<a href="{REPO_DOCS}{r["path"].replace(chr(92), "/")}#page={page}" target="_blank">{esc(r["file"])}</a>', 1)
     return f'<div class="src">↗ {s}</div>'
 
 REC = {"Silent drop": "repair", "Repeated": "repair", "Worse": "repair", "A: drop, no repair": "repair",
@@ -325,6 +325,23 @@ def live_html(sn):
         out.append('<div class="ev"><span class="evk">USGS gauge</span><div><div class="evt">No active stream gauge within 15 km</div><div class="src">waterservices.usgs.gov</div></div></div>')
     return '<div class="src" style="margin-bottom:6px">Live public data, refreshed every 15 minutes</div>' + "".join(out)
 
+PHOTOS = ASSETS / "photos"
+def photos_for(bridge):
+    """Any image in assets/photos named <BDEPT>_*.jpg/png, with credits from photos.json if present."""
+    try: meta = json.loads((PHOTOS / "photos.json").read_text())
+    except Exception: meta = {}
+    m = meta.get(bridge, {}) if isinstance(meta, dict) else {}
+    files = sorted(p for p in PHOTOS.glob(f"{bridge}_*") if p.suffix.lower() in (".jpg", ".jpeg", ".png"))
+    def cap(p):
+        if "aerial" in p.name: return "Aerial view · Esri World Imagery · public data"
+        for f in (m.get("files") or []):
+            if isinstance(f, dict) and f.get("file") == p.name:
+                return " · ".join(x for x in (f.get("caption") or f.get("title"), f.get("source"), f.get("credit") or f.get("license")) if x)
+        ph = m.get("photo") or {}
+        if "photo" in p.name and ph: return f"{ph.get('title', '').replace('File:', '')} · Wikimedia Commons · {ph.get('license', '')}"
+        return "Photo · " + p.stem.split("_", 1)[-1].replace("_", " ")
+    return [(p, cap(p)) for p in files]
+
 def detail(r):
     top = r["primary"]; rec = recommend(r); ev = evidence(r); dec = decided.get(r["bridge"])
     st.markdown(f"""<div class="dhead rise"><div class="meta2">{esc(r['bridge'])} · {esc(r['town'])} · {r['adt'] or '?':,} vehicles a day</div>
@@ -363,7 +380,17 @@ def detail(r):
                         try: cache[k2] = agent.ask(f"About bridge {r['bridge']}: {fq}")
                         except Exception: cache[k2] = (agent.offline_answer(fq, []), [])
                 st.markdown(plain(cache[k2][0]))
-    t_ev, t_pf, t_lv, t_hi, t_wh = st.tabs(["Evidence", "Bridge profile", "Live conditions", "History", "Why it ranks here"])
+    pics = photos_for(r["bridge"])
+    t_ev, t_ph, t_pf, t_lv, t_hi, t_wh = st.tabs(["Evidence", f"Photos · {len(pics)}", "Bridge profile", "Live conditions", "History", "Why it ranks here"])
+    with t_ph:
+        if pics:
+            pc = st.columns(2, gap="medium")
+            for i, (pth, cp) in enumerate(pics[:6]):
+                with pc[i % 2]:
+                    st.image(str(pth), width="stretch")
+                    st.markdown(f'<div class="src" style="margin:-4px 0 14px">{esc(cp)}</div>', unsafe_allow_html=True)
+        else:
+            st.markdown('<div class="src">No photos on file for this bridge yet.</div>', unsafe_allow_html=True)
     with t_ev:
         e1, e2 = st.columns([1.2, 1], gap="large")
         with e1:
@@ -372,7 +399,7 @@ def detail(r):
                 st.markdown(f'<div class="quote" style="margin-top:0">“{esc(qf["quote"])}”</div>', unsafe_allow_html=True)
                 img = page_crop(rep["path"], page, qf["quote"])
                 if img: st.image(img, width="stretch")
-                st.markdown(f'<div class="src">Inspector report, page {page}: <a href="{REPO_DOCS}{rep["path"]}#page={page}" target="_blank">{esc(rep["file"])}</a> · {esc(plain(rep["label"]))}</div>', unsafe_allow_html=True)
+                st.markdown(f'<div class="src">Inspector report, page {page}: <a href="{REPO_DOCS}{rep["path"].replace(chr(92), "/")}#page={page}" target="_blank">{esc(rep["file"])}</a> · {esc(plain(rep["label"]))}</div>', unsafe_allow_html=True)
             else:
                 st.markdown('<div class="src">No inspector quote for this bridge: the flag comes from the federal rating record.</div>', unsafe_allow_html=True)
         with e2:
