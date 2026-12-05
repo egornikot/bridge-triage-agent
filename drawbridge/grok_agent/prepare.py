@@ -5,6 +5,7 @@
   python -m grok_agent.prepare --rules    offline only, no API calls"""
 import sys, time
 from . import client, engine, agent
+from .agent import ASK_BRIDGE
 if __name__ == "__main__":
     online = client.has_key() and "--rules" not in sys.argv
     mode = True if (online and "--all" in sys.argv) else ("scans" if online else False)
@@ -14,6 +15,7 @@ if __name__ == "__main__":
     print(f"{len(reps)} reports in {time.time()-t:.0f}s; scans read by Grok: {sum(1 for r in reps if (r.get('scan_read') or {}).get('findings'))}")
     engine.action_list(refresh=True)
     if online:
-        for q in ["Which bridges need action first, and why?", "What does the inspector say about A-13-020?"]:
+        top = [r["bridge"] for r in engine.action_list(limit=6)]
+        for q in ["Which bridges need action first, and why?", "What does the inspector say about A-13-020?"] + [ASK_BRIDGE.format(b=b) for b in top]:
             a, tr = agent.ask(q); print("Q:", q, "| tools:", [x["tool"] for x in tr], "|", a[:160].replace("\n", " "))
     print(agent.summary_stats())

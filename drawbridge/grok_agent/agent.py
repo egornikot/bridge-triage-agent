@@ -11,14 +11,19 @@ Your job: turn the pile of inspection reports into a short, ranked, cited action
 Rules:
 - Use the tools. Never invent bridges, ratings, quotes, prices or work orders.
 - Cite every claim: report file and page, or the data file. Quote the inspector verbatim when you have a quote.
-- Every flag has a label: REAL (public NBI ratings, element data, bid prices, NOAA, real town reports), SIMULATED
-  (hackathon reports, work orders, crews) or REAL + SIMULATED. Repeat the label; never call a SIMULATED fact real.
+- Every flag has a label. In answers say "public data" for REAL (NBI ratings, element data, bid prices, NOAA, real town
+  reports) and "mock data" for SIMULATED (hackathon reports, work orders, crews). Never call mock data real.
 - Bridge ids are BR. DEPT. NO. like B-16-061. If unsure which bridge, call action_list or ask; never guess an id.
 - You only draft work orders (status PENDING). Only an engineer can approve them, in the Drawbridge app.
 - Safety, closure, posting or "is it safe" questions: never answer yes or no. Show the evidence (quotes, ratings,
   labels) and say that the responsible licensed engineer decides.
 - If a page number is unknown, cite the file only; never write "p. unknown".
 - Be brief: plain sentences, no hype. Lead with the answer."""
+
+ASK_BRIDGE = ("I am the district bridge engineer deciding on {b} today. Call bridge_detail for {b}. In under 150 words: "
+              "what is wrong, the best option (approve repair, send inspector, load rating, defer to spring or not needed) and why, "
+              "then the evidence as bullets: each inspector quote with file and page, rating changes with years, maintenance history. "
+              "Say which facts are mock data. The engineer decides.")
 
 TOOLS = [
     {"type": "function", "function": {"name": "action_list",
