@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Drawbridge pitch</title>
+<style>@font-face{font-family:Geist;src:url(fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
+<style>
+/* VOICE  a pro's teleprompter: calm, confident, nothing to distract from the words
+   IDEA   one paragraph per page, read aloud, like cue cards in a speaker's hand
+   PICTURE the paragraph itself, set large with generous leading
+   COLOUR app night #060a12, ink #eef2f7, quiet grey #7d8a9c, one blue hairline #4cb8f0
+   TYPE   Geist; LAYOUT full-height pages, one progress hairline, swipe or tap to turn */
+:root{color-scheme:dark;--bg:#060a12;--ink:#eef2f7;--mute:#7d8a9c;--blue:#4cb8f0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+.bar{position:fixed;top:0;left:0;right:0;height:2px;background:#141c29;z-index:3}
+.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .35s ease}
+.deck{display:flex;height:100dvh;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;height:100dvh;scroll-snap-align:start;overflow-y:auto;padding:calc(40px + env(safe-area-inset-top)) 26px calc(90px + env(safe-area-inset-bottom))}
+.in{max-width:34em;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.meta{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--mute);letter-spacing:.01em}
+.meta b{font-weight:500;color:var(--ink)}
+h2{margin:8px 0 0;font-size:15px;line-height:1.4;font-weight:400;color:var(--mute);text-wrap:balance}
+.say{margin:auto 0;padding:36px 0;font-size:24px;line-height:1.65;font-weight:400;letter-spacing:-.005em;text-wrap:pretty}
+.say em{font-style:normal;color:#fff;font-weight:500;box-shadow:inset 0 -2px 0 rgba(76,184,240,.55)}
+.demo .say{color:var(--mute);font-size:21px}
+.first .say{font-size:22px;color:#c6d0dc}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:12px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 45%)}
+.nav button{min-width:96px;height:46px;border:0;border-radius:23px;background:transparent;color:var(--mute);font:500 16px Geist,system-ui,sans-serif}
+.nav button.go{background:#111a28;color:var(--ink)}
+.nav button:disabled{opacity:0}
+.nav button:focus-visible{outline:2px solid var(--blue)}
+@media(min-width:760px){.say{font-size:30px}.pg{padding-left:6vw;padding-right:6vw}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+<div class="bar"><i id="bar"></i></div>
+<main class="deck" id="deck"></main>
+<nav class="nav"><button id="prev" aria-label="Previous">Back</button><button id="next" class="go" aria-label="Next">Next</button></nav>
+<script>
+{
+const P=[{"n": 1, "title": "Drawbridge", "text": "Good afternoon. We’re Proxima, and this is Drawbridge. It finds the bridge warnings that official ratings <em>miss</em>, and puts them in front of the engineer first.", "time": "0:00 – 0:09", "demo": false}, {"n": 2, "title": "A “Fair” rating can hide a failing bridge", "text": "Here’s what we mean by miss. Four hundred and sixty-five Massachusetts bridges are rated Fair, yet each one already has a quarter of a main element in poor or severe condition. Together, they carry <em>eighteen million</em> trips a day.", "time": "0:09 – 0:22", "demo": false}, {"n": 3, "title": "One engineer must read every report by hand", "text": "Finding that falls to the District Bridge Engineer. In Boston, that’s seven hundred and seventy-two bridges, about eight reports a week, and a rule that urgent findings are acted on as soon as the report arrives. One person, reading <em>every</em> page.", "time": "0:22 – 0:36", "demo": false}, {"n": 4, "title": "The inspector found severe beam loss. The federal file still says 6", "text": "Take Apple Valley Road in Ashfield, steel beams from 1939. In July, the inspector wrote “severe section loss at beam one” and rated the beams four out of nine. The federal file still says <em>six</em>. Sort by the number, and you’d never see it.", "time": "0:36 – 0:51", "demo": false}, {"n": 5, "title": "A rating can sit still for 13 years, then collapse", "text": "And numbers can stay quiet for years. A bridge in Great Barrington sat at five for thirteen years, then dropped to two in 2025 and was closed. The flat line gave <em>no</em> warning.", "time": "0:51 – 1:02", "demo": false}, {"n": 6, "title": "We rank every bridge on six named factors", "text": "So we stopped ranking by the number alone. Drawbridge weighs six factors, led by condition, which reads the inspector’s <em>actual words</em>, then traffic, deterioration, storms, funding and crews.", "time": "1:02 – 1:11", "demo": false}, {"n": 7, "title": "Every flag goes through five data steps", "text": "Every flag is matched to the right bridge, read page by page, with Grok on the scans, checked against the federal file, cited and logged. The numbers come from fixed rules, <em>never</em> from the AI.", "time": "1:11 – 1:23", "demo": false}, {"n": 8, "title": "Mock data tests the full workflow", "text": "To be clear: the bridges, ratings and nine reports are public. Work orders, crews and most reports are mock data, there to test the full workflow until a pilot brings in the district’s own records.", "time": "1:23 – 1:35", "demo": false}, {"n": 9, "title": "Today the engineer hunts for problems", "text": "For the engineer, the hunt becomes a queue: worst bridges first, conflicts flagged, nothing urgent lost, and the proof <em>one click</em> away. Let me show you.", "time": "1:35 – 1:44", "demo": false}, {"n": 10, "title": "See it work", "text": "The video runs for a minute with its own voice-over. Press the right arrow and let it play.", "time": "1:44 – 2:49", "demo": true}, {"n": 11, "title": "Start in District 4", "text": "Which brings us to our ask: a read-only pilot in MassDOT District 4, Essex and Middlesex, which has the most hidden decay in the state, a hundred and thirty-seven bridges carrying seven point four million trips a day. We’d partner with MassDOT’s Bridge Section, the District 4 Bridge Engineer would own it, and nothing happens until an engineer <em>signs</em>. Thank you.", "time": "2:49 – 3:09", "demo": false}];
+const intro={n:0,title:"Drawbridge · the three-minute pitch",text:"Eleven slides, about two minutes of talk and a one-minute video. Each page is one slide: read it as a single thought, in your own rhythm. Swipe or tap Next to begin.",time:"≈ 3:10"};
+const all=[intro,...P],deck=document.getElementById('deck');
+deck.innerHTML=all.map(p=>`<section class="pg${p.demo?' demo':''}${p.n===0?' first':''}"><div class="in"><div class="meta"><b>${p.n===0?'Speaker notes':'Slide '+p.n+' of '+P.length}</b><span>${p.time}</span></div><h2>${p.title}</h2><p class="say">${p.text}</p></div></section>`).join('');
+const pages=[...deck.children],bar=document.getElementById('bar'),prev=document.getElementById('prev'),next=document.getElementById('next');let cur=0;
+const go=i=>deck.scrollTo({left:Math.max(0,Math.min(pages.length-1,i))*deck.clientWidth,behavior:'smooth'});
+const sync=()=>{cur=Math.round(deck.scrollLeft/deck.clientWidth);bar.style.width=(cur/(pages.length-1)*100)+'%';prev.disabled=cur===0;next.disabled=cur===pages.length-1;};
+deck.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+addEventListener('resize',()=>deck.scrollTo({left:cur*deck.clientWidth}));
+sync();
+}
+</script></body></html>
