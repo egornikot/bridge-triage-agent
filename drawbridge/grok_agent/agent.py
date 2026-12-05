@@ -89,8 +89,10 @@ def ask(question: str, history: list = None, max_steps: int = 6):
                 res = run_tool(name, args); trace.append({"tool": name, "args": args})
                 msgs.append({"role": "tool", "tool_call_id": tc["id"], "content": json.dumps(res, default=str)[:12000]})
         return "Stopped after too many tool steps.", trace
-    except client.Offline:
+    except Exception as e:  # Offline, timeout, HTTP error: never crash the demo
         ans = offline_answer(question, trace)
+        if not isinstance(e, client.Offline):
+            ans = f"_Grok call failed ({type(e).__name__}); answering from the rules engine._\n\n" + ans
         engine.log("rules engine", "ANSWERED", "", ans[:300], model="offline rules engine")
         return ans, trace
 

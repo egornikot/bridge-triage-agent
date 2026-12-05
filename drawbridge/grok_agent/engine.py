@@ -294,7 +294,7 @@ def _schedule(sn, flag, immediate):
     crews = data.crews(_district(p))
     contract = bool(NEEDS_CONTRACT.search(what))
     crew = next((c for c in crews if ("CONTRACTOR" in c["CREW"]) == contract), crews[0] if crews else None)
-    winter = bool(WINTER_BLOCKED.search(what)) and not contract
+    winter = bool(WINTER_BLOCKED.search(what)) and not contract and not immediate
     booked = _d((crew or {}).get("BOOKED_THROUGH") or "") or TODAY
     if immediate:
         start = TODAY + timedelta(days=2)          # emergency: contractor is pulled off booked work
