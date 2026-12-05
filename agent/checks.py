@@ -94,13 +94,30 @@ def _repairs(wo: pd.DataFrame, comp: str) -> pd.DataFrame:
     return wo[wo["WORK_TYPE"].apply(lambda t: any(k.lower() in t.lower() for k in keys))]
 
 
+def _insp_time(mmyy, nbi_year) -> float:
+    """Fractional year of the inspection behind an NBI record (item 90, MMYY), start of that month.
+    Falls back to the NBI year when item 90 is missing. NBI_YEAR is the file year, not the inspection date."""
+    v = str(mmyy or "").strip().zfill(4)
+    if not (v.isdigit() and 1 <= int(v[:2]) <= 12):
+        return float(nbi_year)
+    year = 2000 + int(v[2:])
+    if year > int(nbi_year):  # 1990s inspections (e.g. "998" in NBI 1999)
+        year -= 100
+    return year + (int(v[:2]) - 1) / 12
+
+
 def _series(sn: str, comp: str, current: dict | None) -> list[tuple[float, int]]:
-    """(year, rating) for one component: NBI history plus the newest report."""
+    """(inspection time, rating) for one component: NBI history (one point per inspection) plus the newest report."""
     h = data.history_for(sn)
-    pts = [(int(y), int(v)) for y, v in zip(h["NBI_YEAR"], h[HIST_COL[comp]]) if str(v).isdigit()]
+    by_t: dict[float, int] = {}
+    for y, d, v in zip(h["NBI_YEAR"], h["DATE_OF_INSPECT_090"], h[HIST_COL[comp]]):
+        if str(v).isdigit():
+            by_t[_insp_time(d, y)] = int(v)
+    pts = sorted(by_t.items())
     r = (current or {}).get("ratings", {}).get(comp, "")
     if str(r).isdigit():
-        y = pd.Timestamp(current["date"]).year + 0.5
+        rd = pd.Timestamp(current["date"])
+        y = rd.year + (rd.dayofyear - 1) / 366
         if not pts or y > pts[-1][0]:
             pts.append((y, int(r)))
     return pts
@@ -150,9 +167,15 @@ def run(sn: str, current: dict | None, prior: dict | None) -> list[dict]:
             drop_y = next(y for (y, v), (_, pv) in zip(pts[1:], pts[:-1]) if y >= last_y - 10 and v < pv) \
                 if any(v < pv for (y, v), (_, pv) in zip(pts[1:], pts[:-1]) if y >= last_y - 10) else last_y
             fixes = _repairs(wo_all[wo_all["DATE_OPENED"] >= pd.Timestamp(year=int(drop_y) - 1, month=1, day=1)], comp)
-            if fixes.empty:
+            wo_start = data.work_orders()["DATE_OPENED"].min()
+            if fixes.empty and drop_y < wo_start.year + (wo_start.month - 1) / 12:
+                flags.append({"check": "A", "title": f"{NAME[comp]} rating dropped before work-order records start",
+                              "detail": f"{NAME[comp]} {peak} \u2192 {last_v} (inspected {int(drop_y)}). Work orders in "
+                                        f"the data start {wo_start:%b %Y}, so repairs before then are unknown.",
+                              "finding": None, "soft": True})
+            elif fixes.empty:
                 flags.append({"check": "A", "title": f"{NAME[comp]} rating dropped, no repair on it",
-                              "detail": f"{NAME[comp]} {peak} \u2192 {last_v} (dropped {int(drop_y)}). No "
+                              "detail": f"{NAME[comp]} {peak} \u2192 {last_v} (inspected {int(drop_y)}). No "
                                         f"{', '.join(REPAIR_BY_COMP[comp]).lower()} work order on this bridge since.",
                               "finding": None})
         # B: phantom closure: repair closed, next rating still fell
@@ -165,7 +188,7 @@ def run(sn: str, current: dict | None, prior: dict | None) -> list[dict]:
                 flags.append({"check": "B", "title": f"Phantom closure on the {NAME[comp].lower()}",
                               "detail": f"{w['WORK_ORDER_ID']} \u201c{w['WORK_TYPE']}\u201d closed {w['DATE_CLOSED']:%b %Y}; "
                                         f"{NAME[comp].lower()} rating then fell {before[-1]} \u2192 {after[0][1]} "
-                                        f"({int(after[0][0])}).", "finding": None})
+                                        f"(inspection {int(after[0][0])}).", "finding": None})
                 break
 
     # C: flood with no scour follow-up
@@ -213,6 +236,12 @@ def run(sn: str, current: dict | None, prior: dict | None) -> list[dict]:
         rep, fil = current["ratings"].get(k, ""), str(b.get(col, ""))
         if rep.isdigit() and fil.isdigit() and rep != fil:
             diffs.append(f"{NAME[k]}: report {rep}, file {fil}")
+    posting = [f for f in current["findings"] if re.search(r"posting (is )?(required|recommended)", f["description"], re.I)]
+    if posting and str(b.get("OPEN_CLOSED_POSTED_041", "")).upper() == "A":
+        f = posting[0]
+        flags.append({"check": "Data freshness", "title": "Report says posting required; file says open, no restriction",
+                      "detail": f"#{f['n']} (p. {f.get('page', '?')}): \u201c{f['description'][:110]}\u201d. Federal file item 41 = A "
+                                f"(open, no restriction).", "finding": f["n"]})
     if diffs:
         flags.append({"check": "Data freshness", "title": "Federal file does not match the newest report",
                       "detail": "; ".join(diffs) + ".", "finding": None})

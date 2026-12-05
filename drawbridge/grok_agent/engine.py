@@ -71,6 +71,16 @@ def _wos_after(sn, start, days):
     end = (start + timedelta(days=days)).isoformat() if start else "9999"
     return [w for w in data.work_orders(sn, start.isoformat() if start else "") if w["DATE_OPENED"] <= end]
 
+def _insp(row) -> str:
+    """Inspection month behind an NBI record, from item 90 (MMYY) as "YYYY-MM"; falls back to the NBI year."""
+    v = str(row.get("DATE_OF_INSPECT_090") or "").strip().zfill(4)
+    if v.isdigit() and 1 <= int(v[:2]) <= 12:
+        year = 2000 + int(v[2:])
+        if year > int(row["NBI_YEAR"]):  # 1990s inspections
+            year -= 100
+        return f"{year}-{v[:2]}"
+    return f"{row['NBI_YEAR']}-01"
+
 def checks_for(sn: str, reports: list[dict]) -> list[dict]:
     flags = []
     prof = data.bridge_profile(sn)
@@ -81,7 +91,7 @@ def checks_for(sn: str, reports: list[dict]) -> list[dict]:
     for r in cur:
         d0 = _d(r.get("inspection_date") or "")
         for f in r["findings"]:
-            if f["urgency"] in URGENT or f["severity"] == "Critical":
+            if (f["urgency"] in URGENT or f["severity"] == "Critical") and f["severity"] != "Minor":
                 wos = _wos_after(sn, d0, 90)
                 match = [w for w in wos if w["CATEGORY"] == "Emergency" or (w["CATEGORY"] == "Repair" and FOLLOWUP.search(w["WORK_TYPE"]))]
                 if not match:
@@ -105,6 +115,14 @@ def checks_for(sn: str, reports: list[dict]) -> list[dict]:
             flags.append({"check": "Data freshness", "severity": "Severe" if "HIGH" in q else "Moderate",
                 "text": "Inspector requests a load re-rating; no re-rating is reflected in the federal file.",
                 "quote": q, "source": r["file"], "label": r["label"], "element": "Load rating", "component": "SUPER"})
+        if str(prof.get("OPEN_CLOSED_POSTED_041", "")).upper() == "A":
+            for f in r["findings"]:
+                if re.search(r"posting (is )?(required|recommended)", f.get("description", "") + " " + f.get("quote", ""), re.I):
+                    flags.append({"check": "Data freshness", "severity": "Severe",
+                        "text": "Report says load posting is required; the federal file (NBI 2025) item 41 = A: open, no restriction.",
+                        "quote": f["quote"], "source": f"{r['file']} p.{f['page']} vs DERIVED_bridges.csv", "label": r["label"],
+                        "element": "Load rating", "component": "SUPER"})
+                    break
     # Memory: repeated or worse vs the prior-cycle report
     for r in cur:
         for p in prior:
@@ -124,18 +142,20 @@ def checks_for(sn: str, reports: list[dict]) -> list[dict]:
                           ("DECK_COND_058", "deck", r"deck|joint|pothole|crack")):
         for a, b in zip(hist, hist[1:]):
             va, vb = _int(a[col]), _int(b[col])
-            if va is not None and vb is not None and vb < va and int(b["NBI_YEAR"]) >= 2021:
-                after = [w for w in wos_all if w["DATE_OPENED"][:4] >= b["NBI_YEAR"] and re.search(kw, w["WORK_TYPE"], re.I) and w["CATEGORY"] in ("Repair", "Emergency")]
+            ia, ib = _insp(a), _insp(b)  # inspection month behind each NBI record, "YYYY-MM"
+            # work orders in the data start 2021-12: earlier drops cannot be checked against them
+            if va is not None and vb is not None and vb < va and ib >= "2021-12":
+                after = [w for w in wos_all if w["DATE_OPENED"][:7] >= ib and re.search(kw, w["WORK_TYPE"], re.I) and w["CATEGORY"] in ("Repair", "Emergency")]
                 before = [w for w in wos_all if w["STATUS"] == "Closed" and w["CATEGORY"] in ("Repair", "Emergency")
-                          and a["NBI_YEAR"] <= (w["DATE_CLOSED"] or "")[:4] < b["NBI_YEAR"] and re.search(kw, w["WORK_TYPE"], re.I)]
+                          and ia <= (w["DATE_CLOSED"] or "")[:7] < ib and re.search(kw, w["WORK_TYPE"], re.I)]
                 if before:
                     flags.append({"check": "B: phantom closure", "severity": "Severe" if vb <= 4 else "Moderate",
-                        "text": f"{before[-1]['WORK_TYPE']} closed {before[-1]['DATE_CLOSED']}; {comp} rating still fell {va} to {vb} in {b['NBI_YEAR']}.",
+                        "text": f"{before[-1]['WORK_TYPE']} closed {before[-1]['DATE_CLOSED']}; {comp} rating still fell {va} to {vb} at the {ib} inspection.",
                         "quote": "", "source": f"{before[-1]['WORK_ORDER_ID']} (SIMULATED) + rating history", "label": "SIMULATED",
                         "element": comp, "component": comp[:5].upper()})
                 elif not after:
                     flags.append({"check": "A: drop, no work", "severity": "Severe" if vb <= 4 else "Moderate",
-                        "text": f"{comp.capitalize()} rating fell {va} to {vb} in {b['NBI_YEAR']}; no {comp} repair work order since.",
+                        "text": f"{comp.capitalize()} rating fell {va} to {vb} at the {ib} inspection; no {comp} repair work order since.",
                         "quote": "", "source": "DERIVED_rating_history.csv + SIMULATED_work_orders.csv", "label": "DERIVED",
                         "element": comp, "component": comp[:5].upper()})
     # C: flood, then no scour follow-up
