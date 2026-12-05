@@ -373,7 +373,7 @@ def detail(r):
                 lines = "".join(f"<tr><td>{esc(l['item'].title())}</td><td>{l['qty']:,} {esc(l['unit'])}</td><td>${l['unit_price']:,.0f}</td><td><b>${l['total']:,}</b></td></tr>" for l in wo["cost_lines"])
                 cost = "$" + format(wo["cost_total"], ",") if wo["cost_total"] else "no bid-price estimate"
                 st.markdown(f"""<div class="eyebrow">Review before you sign · work order draft</div><div class="title" style="margin-top:0">{esc(wo['title'])}</div>
-<div class="tiles" style="margin-top:10px"><div class="tile"><div class="k">Crew</div><div class="v">{esc(wo['crew'])}</div><div class="n">booked through {esc(wo['crew_booked_through'])} · mock data</div></div>
+<div class="tiles" style="margin-top:10px"><div class="tile"><div class="k">Crew</div><div class="v">{esc(wo['crew'])}</div><div class="n">{('pulled off booked work for the emergency (booked through ' + esc(wo['crew_booked_through']) + ')') if (wo['tier'] == 'Immediate' and str(wo['crew_booked_through'] or '') > wo['window'][:10]) else ('booked through ' + esc(wo['crew_booked_through']))} · mock data</div></div>
 <div class="tile"><div class="k">Window</div><div class="v">{esc(wo['window'])}</div><div class="n">{esc(wo['winter_note'] or 'no winter restriction')}</div></div>
 <div class="tile"><div class="k">Cost</div><div class="v">{cost}</div><div class="n">{esc(wo['cost_note'])}</div></div>
 <div class="tile"><div class="k">Cites</div><div class="v" style="font-size:15px">{esc(wo['cite'])}</div><div class="n">{esc(wo['flag_label'])}</div></div></div>

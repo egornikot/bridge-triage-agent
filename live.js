@@ -8,7 +8,7 @@ window.DRAWBRIDGE_LIVE_URL = "https://egornikot-bridge-triage-agent-drawbridgeap
     var url = window.DRAWBRIDGE_LIVE_URL, host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
     document.querySelectorAll("a[data-live]").forEach(function (a) {
       a.href = url;
-      var l = a.querySelector("[data-live-host]"); if (l) l.textContent = host;
+      var l = a.querySelector("[data-live-host]"); if (l) l.textContent = /localhost/.test(host) ? host : "live app";
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply); else apply();
