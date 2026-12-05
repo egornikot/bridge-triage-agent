@@ -37,7 +37,7 @@ header[data-testid="stHeader"]{display:none} footer{display:none}
 .logo b{color:var(--blue);font-weight:650}
 .who{font-family:'Geist Mono';font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .lede{font-size:20px;color:#c9d4e2;max-width:68ch;margin:6px 0 2px;line-height:1.4}
-.status{font-family:'Geist Mono';font-size:12.5px;color:var(--mute);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status{font-family:'Geist Mono';font-size:12.5px;color:var(--mute);display:flex;gap:10px;align-items:center;margin-top:6px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--real);display:inline-block;animation:pulse 2s infinite}
 .dot.off{background:var(--mute);animation:none}
 .eyebrow{font-family:'Geist Mono';font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin:4px 0 10px}
@@ -100,6 +100,59 @@ button[data-baseweb="tab"] p{font-size:15px!important;font-weight:500}
 .stButton>button[kind="primary"]{background:linear-gradient(135deg,#ffffff,#bfe6ff);color:#060a12;border:none;font-weight:650}
 .stButton>button[kind="primary"]:hover{color:#060a12;box-shadow:0 10px 24px -10px rgba(76,184,240,.7)}
 [data-testid="stMetricValue"]{color:#fff}
+
+/* ---- modern pass ---- */
+.block-container{padding:1.1rem 2.4rem 4rem;max-width:1380px}
+div[role="tablist"]{gap:4px!important;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:4px;width:fit-content;margin-bottom:10px}
+[role="tablist"] [role="tab"]{border-radius:999px!important;padding:7px 16px!important;margin:0!important;border:none!important;background:transparent;transition:background .2s}
+[role="tablist"] [role="tab"][aria-selected="true"]{background:#fff!important}
+[role="tablist"] [role="tab"][aria-selected="true"] p{color:#060a12!important;font-weight:600}
+[role="tablist"] [role="tab"] p{margin:0!important}
+.react-aria-SelectionIndicator{display:none!important}
+div[data-baseweb="tab-highlight"],div[data-baseweb="tab-border"]{display:none!important}
+div[role="radiogroup"]{gap:6px!important}
+div[role="radiogroup"] label{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:6px 14px!important;margin:0!important}
+div[role="radiogroup"] label:has(input:checked){background:rgba(76,184,240,.16);border-color:rgba(76,184,240,.5)}
+div[role="radiogroup"] label > div:first-child{display:none}
+.stButton>button{border-radius:999px!important;min-height:40px;font-size:14.5px!important}
+.stTextInput input{border-radius:12px!important}
+.msg{padding:22px 24px 18px!important;border-radius:22px!important}
+.msg .av{display:none!important}
+.mh .nm{font-family:'Geist Mono';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)!important;background:rgba(76,184,240,.12);padding:3px 8px;border-radius:6px}
+.title{font-size:24px!important;margin-top:10px!important}
+.strip{gap:10px!important}
+.strip span{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.strip b{font-size:15px!important;margin-right:4px}
+.logo{font-size:28px!important}
+.lede{font-size:17px!important;color:var(--mute)!important}
+.who{font-size:11px!important}
+
+/* ---- shell ---- */
+.block-container{max-width:1720px!important;padding:0 2rem 4rem!important}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 4px 14px;margin:0 0 18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:20px;color:#fff;letter-spacing:-.02em}
+.acct{display:flex;align-items:center;gap:12px}.who2{text-align:right}.nm2{color:#fff;font-weight:600;font-size:14.5px}.rl2{color:var(--mute);font-size:12.5px}
+.ava{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#1d6fa8,#4cb8f0);color:#fff;font-weight:650;display:flex;align-items:center;justify-content:center;font-size:13.5px}
+.navh{font-family:'Geist Mono';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:14px 4px 8px}
+[class*="st-key-nav_"] button{justify-content:flex-start!important;border:none!important;background:transparent!important;border-radius:10px!important;min-height:38px;padding-left:12px!important}
+[class*="st-key-nav_"] button p{font-size:15px!important;color:#c9d4e2}
+[class*="st-key-nav_"] button[kind="primary"]{background:rgba(76,184,240,.14)!important;box-shadow:none!important}
+[class*="st-key-nav_"] button[kind="primary"] p{color:#fff!important;font-weight:600}
+[class*="st-key-nav_"] button:hover{background:rgba(255,255,255,.05)!important;transform:none!important}
+.navnote{margin:22px 4px 14px;font-size:13.5px;color:var(--mute);line-height:1.9;border-top:1px solid var(--line);padding-top:14px}.navnote b{color:#fff}
+[class*="st-key-row_"] button{justify-content:flex-start!important;text-align:left!important;border-radius:14px!important;min-height:64px;padding:10px 14px!important;background:rgba(255,255,255,.025)!important;border:1px solid var(--line)!important}
+[class*="st-key-row_"] button p{font-size:14px!important;color:var(--mute);text-align:left;line-height:1.45}
+[class*="st-key-row_"] button p strong{color:#fff;font-size:15px}
+[class*="st-key-row_"] button[kind="primary"]{background:linear-gradient(135deg,rgba(76,184,240,.20),rgba(76,184,240,.06))!important;border-color:rgba(76,184,240,.55)!important;box-shadow:none!important}
+[class*="st-key-row_"] button[kind="primary"] p{color:#c9e9fb!important}
+[class*="st-key-row_"] button:hover{transform:none!important;border-color:rgba(76,184,240,.4)!important}
+[class*="st-key-hide_"]{display:none!important}
+[class*="st-key-row_"] button div,[class*="st-key-nav_"] button div{justify-content:flex-start!important;text-align:left!important;width:100%}
+[class*="st-key-row_"] button [data-testid="stMarkdownContainer"],[class*="st-key-nav_"] button [data-testid="stMarkdownContainer"]{width:100%}
+.dhead{margin:2px 0 14px}.meta2{font-family:'Geist Mono';font-size:12.5px;color:var(--mute);letter-spacing:.04em}
+.dtitle{font-size:34px!important;margin:6px 0 10px!important;padding:0!important;line-height:1.15!important}
+.brief{background:linear-gradient(180deg,rgba(17,29,49,.95),rgba(13,22,38,.95));border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin-bottom:16px}
+.bh{display:flex;align-items:center;gap:10px;font-family:'Geist Mono';font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
 </style>""", unsafe_allow_html=True)
 
 import re as _re
@@ -147,21 +200,40 @@ if live:
     try: model = client.text_model()
     except Exception: live = False
 
-# ---------------- header ----------------
-h1, h2 = st.columns([3, 1.1], vertical_alignment="bottom")
-with h1:
-    st.markdown(f"""<div class="rise"><div class="who">Monday briefing · District Bridge Engineer · MassDOT (exercise)</div>
-<div class="logo">Draw<b>bridge</b></div>
-<div class="lede">Grok read every inspection report overnight. These are the decisions only you can make today.</div>
-<div class="status"><span class="dot{'' if live else ' off'}"></span>{'Grok live · ' + esc(model) if live else 'Grok offline · cached Grok reads + rules engine'} · {esc(engine.RULES_VERSION)} · public data + hackathon mock data · team Proxima</div></div>""", unsafe_allow_html=True)
-with h2:
-    ENG = st.text_input("Signed in as", value=st.session_state.get("eng", "Demo Engineer, P.E."), help="Every decision is signed with this name in the audit trail.")
-    st.session_state["eng"] = ENG
+# ---------------- app shell: top bar, left nav, inbox list, detail pane ----------------
+LOGO = """<svg width="30" height="30" viewBox="0 0 32 32" fill="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#4cb8f0"/></linearGradient></defs>
+<rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M6 24h20" stroke="#060a12" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M9 24V12M23 24V12" stroke="#060a12" stroke-width="2.2" stroke-linecap="round"/><path d="M9 15l6.2-5.5M23 15l-6.2-5.5" stroke="#060a12" stroke-width="2.2" stroke-linecap="round"/></svg>"""
+ENG = st.session_state.setdefault("eng", "Demo Engineer, P.E.")
+initials = "".join(w[0] for w in ENG.replace(",", " ").split()[:2]).upper()
+st.markdown(f"""<div class="topbar"><div class="brand">{LOGO}<span>Drawbridge</span></div>
+<div class="acct"><div class="who2"><div class="nm2">{esc(ENG)}</div><div class="rl2">District Bridge Engineer · MassDOT District 6</div></div><div class="ava">{esc(initials)}</div></div></div>""", unsafe_allow_html=True)
 
 decided = {d["bridge"]: d for d in engine.decisions()}
 queue = [r for r in ROWS if r["bridge"] not in decided]
 imm = [r for r in queue if r["tier"] == "Immediate"]
-T = st.tabs(["Briefing", "The data", "Bridge file", "Ask Grok", "Decisions & audit"])
+TIERQ = {"now": "Immediate", "spring": "Spring window", "budget": "Next budget cycle"}
+VIEW = st.session_state.setdefault("view", "now")
+nav, main = st.columns([1, 5.4], gap="large")
+with nav:
+    st.markdown('<div class="navh">Review</div>', unsafe_allow_html=True)
+    for key, label, n in [("now", "Act now", len(imm)), ("spring", "Spring window", sum(r["tier"] == "Spring window" for r in queue)),
+                          ("budget", "Budget cycle", sum(r["tier"] == "Next budget cycle" for r in queue)), ("decided", "Decided", len(decided))]:
+        if st.button(f"{label}  ·  {n}", key=f"nav_{key}", type="primary" if VIEW == key else "secondary", width="stretch"):
+            st.session_state["view"] = key; st.rerun()
+    st.markdown('<div class="navh">Workspace</div>', unsafe_allow_html=True)
+    for key, label in [("ask", "Ask Grok"), ("data", "Data sources"), ("audit", "Audit trail")]:
+        if st.button(label, key=f"nav_{key}", type="primary" if VIEW == key else "secondary", width="stretch"):
+            st.session_state["view"] = key; st.rerun()
+    st.markdown(f"""<div class="navnote"><b>{STATS['reports_read']}</b> reports read overnight<br><b>200</b> bridges checked<br><b>{STATS['of_which_no_followup_in_90_days']}</b> urgent findings never acted on</div>""", unsafe_allow_html=True)
+    with st.popover("Account", width="stretch"):
+        new = st.text_input("Sign decisions as", value=ENG, help="Every decision is signed with this name in the audit trail.")
+        if new != ENG and len(new.strip()) >= 5: st.session_state["eng"] = new.strip(); st.rerun()
+
+def box(v):
+    """Render into the main pane when v is the current view, else into a hidden container."""
+    return main.container() if VIEW == v else st.container(key=f"hide_{v}")
+T = [None, box("data"), box("bridge"), box("ask"), box("audit")]
 
 # ---------------- 0. briefing ----------------
 @st.cache_data(show_spinner=False)
@@ -234,46 +306,36 @@ def factors_html(r):
     return f'<div class="src" style="margin-bottom:8px">Six visible factors, 0–1, times their weight = score {r["score"]}/100. Critical findings always go first.</div>{rows}'
 
 BTN = {"repair": "✓ Approve repair", "inspect": "⌖ Send inspector", "rating": "⚖ Load rating", "defer": "◷ Defer to spring", "dismiss": "✕ Not needed"}
-with T[0]:
-    st.markdown(f"""<div class="strip rise"><span><b>{STATS['reports_read']}</b> reports read</span><span><b>200</b> bridges checked on 33 years of federal ratings</span>
-<span><b>{STATS['of_which_no_followup_in_90_days']}</b> urgent findings never acted on</span><span><b>{len(decided)}</b> decided today</span></div>""", unsafe_allow_html=True)
-    f1, f2 = st.columns([2, 1])
-    view = f1.radio("Queue", [f"Act now · {len(imm)}", f"Spring window · {sum(r['tier']=='Spring window' for r in queue)}",
-                              f"Next budget cycle · {sum(r['tier']=='Next budget cycle' for r in queue)}"], horizontal=True, label_visibility="collapsed")
-    q = f2.text_input("Filter", placeholder="Town, bridge, element…", label_visibility="collapsed")
-    want = {"A": "Immediate", "S": "Spring window", "N": "Next budget cycle"}[view[0]]
-    shown = [r for r in queue if r["tier"] == want and (not q or q.lower() in json.dumps(r).lower())]
-    n_show = st.session_state.get("n_show", 5)
-    if not shown:
-        st.markdown('<div class="side rise">Nothing left in this queue. Every decision is in the audit trail.</div>', unsafe_allow_html=True)
-    for i, r in enumerate(shown[:n_show]):
-        top = r["primary"]; rec = recommend(r); ev = evidence(r)
-        left, right = st.columns([1.25, 1], gap="medium")
-        with left:
-            st.markdown(f"""<div class="msg rise {'imm' if r['tier']=='Immediate' else ''}" style="animation-delay:{.1 + i*.08:.2f}s"><div class="av">G</div><div style="flex:1;min-width:0">
-<div class="mh"><span class="nm">Grok</span><span class="tm">{esc(r['bridge'])} · {esc(r['town'])} · {r['adt'] or '?':,} vehicles/day</span></div>
-<div style="margin-top:6px">{tpill(r['tier'])}{pill(top['label'])}</div>
-<div class="title">{esc(r['name'].title())}</div>
+def live_html(sn):
+    try:
+        from grok_agent import live as LV
+        c = LV.conditions(data.raw(sn))
+    except Exception:
+        return '<div class="src">Live feeds unavailable right now.</div>'
+    out = []
+    if c["alerts"]:
+        out += [f'<div class="ev"><span class="evk">NWS alert</span><div><div class="evt">{esc(a["event"])}</div><div class="src">{esc(a["headline"] or "")}</div></div></div>' for a in c["alerts"][:3]]
+    else:
+        out.append('<div class="ev"><span class="evk">NWS alerts</span><div><div class="evt">No active weather alerts for this county</div><div class="src">api.weather.gov · live</div></div></div>')
+    g = c["gauge"]
+    if g:
+        out.append(f'<div class="ev"><span class="evk">USGS gauge</span><div><div class="evt">{esc(g["site"])} · {g["km"]} km away</div>'
+                   f'<div class="src">stage {esc(g.get("stage_ft", "—"))} ft · flow {esc(g.get("flow_cfs", "—"))} cfs · {esc(g.get("at", ""))} · waterservices.usgs.gov</div></div></div>')
+    else:
+        out.append('<div class="ev"><span class="evk">USGS gauge</span><div><div class="evt">No active stream gauge within 15 km</div><div class="src">waterservices.usgs.gov</div></div></div>')
+    return '<div class="src" style="margin-bottom:6px">Live public data, refreshed every 15 minutes</div>' + "".join(out)
+
+def detail(r):
+    top = r["primary"]; rec = recommend(r); ev = evidence(r); dec = decided.get(r["bridge"])
+    st.markdown(f"""<div class="dhead rise"><div class="meta2">{esc(r['bridge'])} · {esc(r['town'])} · {r['adt'] or '?':,} vehicles a day</div>
+<h1 class="dtitle">{esc(r['name'].title())}</h1><div>{tpill(r['tier'])}{pill(top['label'])}</div></div>
+<div class="brief rise" style="animation-delay:.08s"><div class="bh">{LOGO.replace('width="30" height="30"', 'width="22" height="22"')}<span>Grok's brief</span></div>
 <div class="body"><b style="color:#fff">{esc(top['check'])}.</b> {esc(top['text'])}</div>{src_link(top['source'])}
-<div class="best"><div class="k">Best option</div><div class="v">{esc(engine.ACTIONS[rec][0])}</div><div class="w">Because {WHY[rec]}.</div></div>
-</div></div>""", unsafe_allow_html=True)
-        with right:
-            t_ev, t_pf, t_hi, t_wh = st.tabs(["Evidence", "Bridge profile", "History", "Why it ranks here"])
-            with t_ev:
-                if ev:
-                    rep, page, qf = ev
-                    st.markdown(f'<div class="quote" style="margin-top:0">“{esc(qf["quote"])}”</div>', unsafe_allow_html=True)
-                    img = page_crop(rep["path"], page, qf["quote"])
-                    if img: st.image(img, width="stretch")
-                    st.markdown(f'<div class="src">Inspector report, page {page}: <a href="{REPO_DOCS}{rep["path"]}#page={page}" target="_blank">{esc(rep["file"])}</a> · {esc(plain(rep["label"]))}</div>', unsafe_allow_html=True)
-                st.markdown(rating_story(r["sn"]), unsafe_allow_html=True)
-            with t_pf:
-                st.markdown(passport_html(r["sn"]), unsafe_allow_html=True)
-            with t_hi:
-                st.markdown(history_html(r), unsafe_allow_html=True)
-            with t_wh:
-                st.markdown(factors_html(r), unsafe_allow_html=True)
-        cols = st.columns([1.2, 1.1, 1.05, 1.15, 0.95, 1.05])
+<div class="best"><div class="k">Recommended</div><div class="v">{esc(engine.ACTIONS[rec][0])}</div><div class="w">Because {WHY[rec]}. Priority {r['score']}/100.</div></div></div>""", unsafe_allow_html=True)
+    if dec:
+        st.markdown(f'<div class="best" style="margin:12px 0">Decided: <b>{esc(engine.ACTIONS[dec["action"]][0])}</b> by {esc(dec["engineer"])} at {esc(dec["ts"][11:16])}{" · due " + esc(dec["due"]) if dec["due"] else ""}</div>', unsafe_allow_html=True)
+    else:
+        cols = st.columns([1.25, 1.2, 1.1, 1.25, 1.05, 1.1])
         for c, key in zip(cols, ["repair", "inspect", "rating", "defer", "dismiss"]):
             if c.button(BTN[key], key=f"{key}-{r['bridge']}", type="primary" if key == rec else "secondary", width="stretch", help=engine.ACTIONS[key][1]):
                 try:
@@ -281,35 +343,65 @@ with T[0]:
                     st.session_state["toast"] = f"{res.get('action', key)} · {r['bridge']}" + (f" · due {res['due']}" if res.get("due") else "") + " · signed and logged"
                 except ValueError as e:
                     st.session_state["toast"] = str(e)
-                st.rerun()
+                st.session_state.pop("sel", None); st.rerun()
         if cols[5].button("✦ Ask Grok", key=f"ask-{r['bridge']}", width="stretch", help="Talk it through with Grok before you decide"):
             st.session_state["ask_open"] = r["bridge"]
-        if st.session_state.get("ask_open") == r["bridge"]:
-            with st.container(border=True):
-                cache = st.session_state.setdefault("ask_cache", {})
-                if r["bridge"] not in cache:
-                    with st.spinner(f"Grok is reviewing {r['bridge']}…"):
-                        try:
-                            a, tr = agent.ask(agent.ASK_BRIDGE.format(b=r["bridge"]))
-                        except Exception as e:
-                            a, tr = agent.offline_answer(r["bridge"], []), []
-                        cache[r["bridge"]] = (a, tr)
-                a, tr = cache[r["bridge"]]
-                st.markdown(f'<div class="mh"><span class="nm">Grok</span><span class="tm">on {esc(r["bridge"])}{" · tools: " + esc(", ".join(t["tool"] for t in tr)) if tr else ""}</span></div>', unsafe_allow_html=True)
-                st.markdown(plain(a))
-                fq = st.text_input("Follow-up", key=f"fq-{r['bridge']}", placeholder=f"Ask Grok anything about {r['bridge']}…", label_visibility="collapsed")
-                if fq:
-                    k2 = r["bridge"] + "|" + fq
-                    if k2 not in cache:
-                        with st.spinner("Grok is checking…"):
-                            try: cache[k2] = agent.ask(f"About bridge {r['bridge']}: {fq}")
-                            except Exception: cache[k2] = (agent.offline_answer(fq, []), [])
-                    st.markdown(plain(cache[k2][0]))
-        st.markdown('<div style="height:26px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:22px"></div>', unsafe_allow_html=True)
-    if len(shown) > n_show and st.button(f"Show {min(5, len(shown) - n_show)} more"):
-        st.session_state["n_show"] = n_show + 5; st.rerun()
-    if st.session_state.get("toast"):
-        st.toast(st.session_state.pop("toast"), icon="✅")
+    if st.session_state.get("ask_open") == r["bridge"]:
+        with st.container(border=True):
+            cache = st.session_state.setdefault("ask_cache", {})
+            if r["bridge"] not in cache:
+                with st.spinner(f"Grok is reviewing {r['bridge']}…"):
+                    try: cache[r["bridge"]] = agent.ask(agent.ASK_BRIDGE.format(b=r["bridge"]))
+                    except Exception: cache[r["bridge"]] = (agent.offline_answer(r["bridge"], []), [])
+            a, tr = cache[r["bridge"]]
+            st.markdown(plain(a))
+            fq = st.text_input("Follow-up", key=f"fq-{r['bridge']}", placeholder=f"Ask Grok anything about {r['bridge']}…", label_visibility="collapsed")
+            if fq:
+                k2 = r["bridge"] + "|" + fq
+                if k2 not in cache:
+                    with st.spinner("Grok is checking…"):
+                        try: cache[k2] = agent.ask(f"About bridge {r['bridge']}: {fq}")
+                        except Exception: cache[k2] = (agent.offline_answer(fq, []), [])
+                st.markdown(plain(cache[k2][0]))
+    t_ev, t_pf, t_lv, t_hi, t_wh = st.tabs(["Evidence", "Bridge profile", "Live conditions", "History", "Why it ranks here"])
+    with t_ev:
+        e1, e2 = st.columns([1.2, 1], gap="large")
+        with e1:
+            if ev:
+                rep, page, qf = ev
+                st.markdown(f'<div class="quote" style="margin-top:0">“{esc(qf["quote"])}”</div>', unsafe_allow_html=True)
+                img = page_crop(rep["path"], page, qf["quote"])
+                if img: st.image(img, width="stretch")
+                st.markdown(f'<div class="src">Inspector report, page {page}: <a href="{REPO_DOCS}{rep["path"]}#page={page}" target="_blank">{esc(rep["file"])}</a> · {esc(plain(rep["label"]))}</div>', unsafe_allow_html=True)
+            else:
+                st.markdown('<div class="src">No inspector quote for this bridge: the flag comes from the federal rating record.</div>', unsafe_allow_html=True)
+        with e2:
+            st.markdown(rating_story(r["sn"]), unsafe_allow_html=True)
+    with t_pf: st.markdown(passport_html(r["sn"]), unsafe_allow_html=True)
+    with t_lv: st.markdown(live_html(r["sn"]), unsafe_allow_html=True)
+    with t_hi: st.markdown(history_html(r), unsafe_allow_html=True)
+    with t_wh: st.markdown(factors_html(r), unsafe_allow_html=True)
+
+if VIEW in TIERQ or VIEW == "decided":
+    with main:
+        lst, det = st.columns([1.35, 3.3], gap="large")
+        with lst:
+            q = st.text_input("Search", placeholder="Search town, bridge, element…", label_visibility="collapsed")
+            items = [r for r in ROWS if r["bridge"] in decided] if VIEW == "decided" else [r for r in queue if r["tier"] == TIERQ[VIEW]]
+            items = [r for r in items if not q or q.lower() in json.dumps(r).lower()]
+            st.markdown(f'<div class="navh" style="margin-top:4px">{len(items)} bridges · most urgent first</div>', unsafe_allow_html=True)
+            sel = st.session_state.get("sel")
+            if items and sel not in [r["bridge"] for r in items]: sel = items[0]["bridge"]
+            for r in items[:14]:
+                lab = f"**{r['bridge']}** · {r['town']}  \n{r['primary']['check']}"
+                if st.button(lab, key=f"row_{r['bridge']}", type="primary" if r["bridge"] == sel else "secondary", width="stretch"):
+                    st.session_state["sel"] = r["bridge"]; st.session_state.pop("ask_open", None); st.rerun()
+        with det:
+            pick = next((r for r in items if r["bridge"] == sel), None)
+            if pick: detail(pick)
+            else: st.markdown('<div class="brief">Nothing left here. Every decision is in the audit trail.</div>', unsafe_allow_html=True)
+if st.session_state.get("toast"):
+    st.toast(st.session_state.pop("toast"), icon="✅")
 
 # ---------------- 1. the data ----------------
 with T[1]:

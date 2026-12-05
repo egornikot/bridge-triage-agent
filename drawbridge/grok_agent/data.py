@@ -123,3 +123,7 @@ def passport(sn: str) -> dict:
         "every": f"every {g('INSPECT_FREQ_MONTHS_091')} months", "carries": " ".join(g("FACILITY_CARRIED_007").split()),
         "imp_cost": f"${int(cost) / 1000:,.1f}M" if cost.isdigit() and int(cost) > 0 else "—", "imp_year": g("YEAR_OF_IMP_097"),
     }
+
+def raw(sn: str) -> dict:
+    r = _rows("select * from derived_bridges where STRUCTURE_NUMBER_008=?", (sn,))
+    return r[0] if r else {}
