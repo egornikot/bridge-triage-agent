@@ -1,62 +1,79 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Drawbridge pitch script</title>
+<title>Drawbridge speaker script</title>
 <style>@font-face{font-family:Geist;src:url(fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
 <style>
-/* VOICE calm prompter for a nervous speaker
-   IDEA a teleprompter card deck, one slide per screen
-   PICTURE the spoken line itself, large
-   COLOUR app night: #060a12 ground, #e7edf5 ink, #4cb8f0 accent
-   TYPE Geist, 4 sizes; LAYOUT full-screen snap cards, swipe sideways */
-:root{color-scheme:dark;--bg:#060a12;--panel:#0d1626;--ink:#e7edf5;--mute:#8b98ab;--blue:#4cb8f0;--line:rgba(255,255,255,.1)}
+/* VOICE  quiet, editorial, for a smart co-presenter
+   IDEA   a stage manager's cue book: one cue per page, with the line in and the line out
+   PICTURE the spoken paragraph itself, set large, plus a chapter rail showing where you are in the story
+   COLOUR app night #060a12, ink #e7edf5, mute #8b98ab, one blue #4cb8f0
+   TYPE   Geist 400/500/600; LAYOUT full-height pages that snap sideways, rail on top, controls at the thumb */
+:root{color-scheme:dark;--bg:#060a12;--panel:#0d1626;--ink:#e7edf5;--body:#c9d4e2;--mute:#8b98ab;--blue:#4cb8f0;--line:rgba(255,255,255,.09)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.5 Geist,system-ui,sans-serif;overflow:hidden}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.55 Geist,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+.rail{position:fixed;top:0;left:0;right:0;z-index:2;padding:calc(12px + env(safe-area-inset-top)) 20px 10px;background:linear-gradient(var(--bg) 70%,transparent)}
+.rail ol{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.rail li{flex:var(--w);height:3px;border-radius:2px;background:#1b2638;transition:background .3s}
+.rail li.on{background:var(--blue)}.rail li.done{background:#2f5f84}
+.rail p{margin:9px 0 0;display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.rail p b{color:var(--ink);font-weight:500}
 .deck{display:flex;height:100dvh;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
-.card{flex:0 0 100%;height:100dvh;scroll-snap-align:start;overflow-y:auto;padding:22px 22px 110px;display:flex;flex-direction:column;gap:14px;max-width:100vw}
-.top{display:flex;justify-content:space-between;align-items:baseline;color:var(--mute);font-size:15px}
-.top b{color:var(--blue);font-weight:600;font-size:16px}
-h2{margin:0;font-size:24px;line-height:1.2;font-weight:600;text-wrap:balance}
-.say{font-size:24px;line-height:1.55;font-weight:400}
-.say span{display:block;margin-bottom:10px}
-.say strong{color:#fff;font-weight:600;border-bottom:2px solid var(--blue)}
-.ru{margin-top:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--mute);font-size:16px}
-.ru::before{content:"Подсказка: ";color:var(--blue)}
-.intro .say{font-size:20px}
-.nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%)}
-.nav button{flex:1;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 17px Geist,sans-serif}
-.nav button:focus-visible{outline:2px solid var(--blue)}
-.nav .n{flex:0 0 auto;color:var(--mute);font-size:15px;min-width:56px;text-align:center}
-@media(min-width:700px){.card{padding:40px max(6vw,40px) 120px}.say{font-size:30px}h2{font-size:30px}}
+.pg{flex:0 0 100%;height:100dvh;scroll-snap-align:start;overflow-y:auto;padding:88px 22px 120px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;min-height:100%}
+.no{font-size:64px;font-weight:500;letter-spacing:-.04em;line-height:1;color:#22324a}
+.screen{margin:14px 0 4px;font-size:14px;color:var(--mute)}
+h2{margin:0;font-size:22px;line-height:1.25;font-weight:500;color:var(--ink);text-wrap:balance}
+.why{margin:10px 0 0;font-size:15px;color:var(--mute);border-left:2px solid #22324a;padding-left:12px}
+.say{margin:26px 0 0;font-size:25px;line-height:1.5;color:var(--body);font-weight:400;text-wrap:pretty}
+.say b{color:#fff;font-weight:600}
+.out{margin-top:auto;padding-top:26px}
+.out div{border-top:1px solid var(--line);padding-top:14px;display:flex;gap:10px;align-items:baseline;font-size:17px;color:var(--blue)}
+.out span{flex:none;font-size:13px;color:var(--mute)}
+.cover .say{font-size:22px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 40%)}
+.nav button{flex:1;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 16px Geist,system-ui,sans-serif}
+.nav button:last-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nav button:disabled{opacity:.35}
+.nav button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(min-width:760px){.say{font-size:30px}h2{font-size:26px}.pg{padding-top:110px}}
+@media(prefers-reduced-motion:reduce){.rail li{transition:none}}
 </style></head><body>
+<header class="rail"><ol id="rail"></ol><p><span id="ch"></span><b id="clock"></b></p></header>
 <main class="deck" id="deck"></main>
-<nav class="nav"><button id="prev" aria-label="Previous slide">← Back</button><span class="n" id="n">1/12</span><button id="next" aria-label="Next slide">Next →</button></nav>
+<nav class="nav"><button id="prev">Back</button><button id="next">Next</button></nav>
 <script>
 {
-const S=[
-["Как читать","Drawbridge · 3 min","",["Свайп влево или кнопка Next: следующий слайд.","<strong>Подчёркнутые</strong> слова говорить с ударением.","Каждая строка = одна фраза, после неё короткая пауза.","Всего около 3:10. Если не успеваете, сократите слайды 2 и 5."],"",1],
-["1","Cover","8 s",["Hi, we are team Proxima.","This is <strong>Drawbridge</strong>.","It finds the bridge warnings that ratings <strong>miss</strong>,","and puts them in front of the engineer <strong>first</strong>."],"Спокойно, без спешки."],
-["2","A Fair rating hides decay","15 s",["Massachusetts has more than <strong>five thousand</strong> bridges.","<strong>465</strong> are rated <strong>Fair</strong>,","but on each, a quarter of a main element is already <strong>poor</strong> or <strong>severe</strong>.","They carry <strong>18 million</strong> trips <strong>every day</strong>.","The rating says “fine”.","The details say “<strong>not</strong> fine”."],"465 и 18 млн говорить медленно."],
-["3","One engineer, by hand","15 s",["Who has to catch this?","The <strong>District Bridge Engineer</strong>.","In Boston: <strong>772</strong> bridges,","about <strong>436</strong> reports a year,","<strong>eight</strong> every week.","Urgent findings must be acted on <strong>as soon as</strong> the report arrives.","<strong>One</strong> person.","<strong>By hand.</strong>","<strong>Every</strong> page."],"Последние три фразы с паузами."],
-["4","Ashfield","17 s",["Here is a <strong>real</strong> bridge.","Ashfield, Apple Valley Road, built in <strong>1939</strong>.","In July 2025 the inspector wrote:","“<strong>Severe section loss</strong> at beam 1.”","The beams went down to <strong>4</strong> out of 9,","and the inspector asked for a new load rating, priority <strong>HIGH</strong>.","But the federal file <strong>still</strong> says <strong>6</strong>.","The warning is in the <strong>words</strong>."],"Показать на фото балки. ASH-feeld."],
-["5","Great Barrington","10 s",["Ratings can stay <strong>flat</strong> for years.","This bridge was rated <strong>5</strong> for <strong>thirteen</strong> years.","In 2025 it dropped to <strong>2</strong>,","and was <strong>closed</strong>.","Lower is <strong>worse</strong>: nine is excellent, zero is failed."],"Обязательно сказать «lower is worse». BAR-ing-tun."],
-["6","Six factors","13 s",["Drawbridge ranks <strong>every</strong> bridge on <strong>six</strong> factors.","<strong>Condition</strong>: thirty percent.","<strong>Traffic</strong> and detour: twenty.","<strong>Deterioration</strong>, <strong>storms</strong>, and <strong>cost</strong>: fifteen each.","<strong>Crew</strong> and season: five.","The lower the rating, the <strong>higher</strong> the priority."],"Ровным темпом. deterioration = di-teer-ee-uh-RAY-shun."],
-["7","Five data steps","14 s",["Every flag goes through <strong>five</strong> steps.","<strong>Match</strong> each report to the right bridge.","<strong>Read</strong> every page; Grok reads the <strong>scans</strong>.","<strong>Check</strong> against the federal file and repairs.","<strong>Cite</strong>: the quote stays, linked to its page.","<strong>Log</strong>: who decided, when, which model.","The <strong>numbers</strong> come from fixed rules in code,","so the AI <strong>cannot</strong> make them up."],"Пять глаголов, пауза после каждого."],
-["8","Mock data","8 s",["To be clear:","the bridges, ratings and nine reports are <strong>public</strong>.","Work orders, crews and most reports are <strong>mock</strong> data,","there <strong>on purpose</strong>, to test every step.","In a pilot, we <strong>swap</strong> them for district records."],"Честно и спокойно."],
-["9","Today vs Drawbridge","10 s",["<strong>Today</strong>, the engineer reads every report, page by page.","With Drawbridge, the <strong>worst</strong> bridges come <strong>first</strong>.","A mismatch with the federal file is <strong>flagged</strong>.","An urgent finding stays flagged until someone <strong>acts</strong>.","And the proof is <strong>one click</strong> away."],"Показать на скриншот."],
-["10","Demo video","65 s",["Let’s see it."],"Стрелка вправо, видео стартует само. Молчать 65 секунд."],
-["11","Pilot · District 4","15 s",["Our ask:","a <strong>read-only pilot</strong> in MassDOT <strong>District 4</strong>.","It has the <strong>most hidden decay</strong> in the state:","<strong>137</strong> bridges, <strong>7.4 million</strong> trips a day.","Partner: MassDOT’s <strong>Bridge Section</strong>.","Owner: the <strong>District 4 Bridge Engineer</strong>.","Nothing changes until an engineer <strong>signs</strong>.","<strong>Thank you.</strong>"],"После «Thank you» пауза, не уходить сразу."]
-];
-const deck=document.getElementById('deck'),n=document.getElementById('n');
-deck.innerHTML=S.map(([no,t,sec,lines,ru,intro])=>`<section class="card${intro?' intro':''}"><div class="top"><b>${intro?'':'Slide '+no}</b><span>${sec}</span></div><h2>${intro?no+' · '+t:t}</h2><div class="say">${lines.map(l=>`<span>${l}</span>`).join('')}</div>${ru?`<div class="ru">${ru}</div>`:''}</section>`).join('');
-const cards=[...deck.children];let cur=0;
-const go=i=>{cur=Math.max(0,Math.min(cards.length-1,i));cards[cur].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});};
-const sync=()=>{cur=Math.round(deck.scrollLeft/deck.clientWidth);n.textContent=(cur+1)+'/'+cards.length;};
+const C=[{"n": 1, "ch": "Cover", "title": "Drawbridge", "why": "Name the product and its promise in one breath.", "say": "Hi, we’re team Proxima. This is <b>Drawbridge</b>: it finds the bridge warnings that ratings <b>miss</b>, and puts them in front of the engineer <b>first</b>.", "next": "So what do ratings miss?", "time": "0:00–0:09", "sec": 9}, {"n": 2, "ch": "Problem", "title": "A “Fair” rating can hide a failing bridge", "why": "The size of the blind spot. All public data.", "say": "Massachusetts has over five thousand bridges. <b>465</b> are rated Fair, yet on each one a quarter of a main element is already poor or severe. Together they carry <b>18 million</b> trips a day.", "next": "And someone has to find it.", "time": "0:09–0:22", "sec": 13}, {"n": 3, "ch": "Problem", "title": "One engineer must read every report by hand", "why": "The person we build for, and why it doesn’t scale.", "say": "Someone has to catch that: the <b>District Bridge Engineer</b>. In Boston that’s 772 bridges, about eight reports a week, and urgent findings must be acted on as soon as they arrive. By hand.", "next": "Here’s a real bridge.", "time": "0:22–0:35", "sec": 13}, {"n": 4, "ch": "Proof", "title": "The inspector found severe beam loss. The federal file still says 6", "why": "One real case where the words and the number disagree.", "say": "Ashfield, steel beams from 1939. In July the inspector wrote “severe section loss at beam 1” and rated the beams <b>4</b> out of 9. The federal file still says <b>6</b>. Sort by the number, and you miss it.", "next": "And a number can stay quiet for years.", "time": "0:35–0:50", "sec": 15}, {"n": 5, "ch": "Proof", "title": "A rating can sit still for 13 years, then collapse", "why": "Why a flat rating is not reassurance. Sets up “lower is worse”.", "say": "In Great Barrington, a rating sat at <b>5</b> for thirteen years, then dropped to <b>2</b>, and the bridge was closed. Lower is worse, and a flat line told the engineer nothing.", "next": "So we stopped ranking by the number alone.", "time": "0:50–1:02", "sec": 12}, {"n": 6, "ch": "Approach", "title": "We rank every bridge on six named factors", "why": "How the list is ordered. Named, weighted, explainable.", "say": "So we score every bridge on six factors. <b>Condition</b> carries 30 percent, traffic and detour 20, deterioration, storms and funding 15 each, crews and season 5.", "next": "A ranking is only as good as its data.", "time": "1:02–1:12", "sec": 10}, {"n": 7, "ch": "Approach", "title": "Every flag goes through five data steps", "why": "Why it can be trusted. Grok reads; code does the math.", "say": "Each flag is <b>matched</b> to the right bridge, <b>read</b> page by page, with Grok on the scans, <b>checked</b> against the federal file, <b>cited</b>, and <b>logged</b>. The numbers come from fixed rules, so the AI can’t invent them.", "next": "One honest note on the data.", "time": "1:12–1:26", "sec": 14}, {"n": 8, "ch": "Trust", "title": "Mock data tests the full workflow", "why": "Say it before a judge asks.", "say": "The bridges, ratings and nine reports are public. Work orders, crews and most reports are <b>mock</b> data, kept on purpose to test the full loop. A pilot swaps in the district’s own records.", "next": "So what changes for the engineer?", "time": "1:26–1:39", "sec": 13}, {"n": 9, "ch": "Trust", "title": "Today the engineer hunts for problems. Drawbridge brings them to the top", "why": "The before and after, in the engineer’s terms.", "say": "Today the engineer hunts page by page. With Drawbridge the worst bridges come <b>first</b>, mismatches are flagged, nothing urgent gets lost, and the proof is <b>one click</b> away. Let’s see it.", "next": "Play the video.", "time": "1:39–1:51", "sec": 12}, {"n": 10, "ch": "Demo", "title": "See it work", "why": "The video carries this minute. Stay quiet.", "say": "Silent. Press the right arrow: the video starts by itself and has its own voice-over.", "next": "Straight into the ask.", "time": "1:51–2:56", "sec": 65}, {"n": 11, "ch": "Ask", "title": "Start in District 4: the most hidden decay in the state", "why": "Who we work with, where, and why there.", "say": "Our ask: a <b>read-only pilot</b> in MassDOT District 4, the most hidden decay in the state: <b>137</b> bridges, <b>7.4 million</b> trips a day. Partner: MassDOT’s Bridge Section. Owner: the District 4 Bridge Engineer. Nothing changes until an engineer signs. Thank you.", "next": "", "time": "2:56–3:12", "sec": 16}];
+const intro={n:0,ch:"Read me",title:"Drawbridge · speaker script",why:"",time:"≈ 3:10 with the 65 s video",
+ say:"One page per slide. The grey number is the slide; under it, the title the judges see. The large text is what you say, in your own rhythm: <b>bold</b> marks the word to lean on. The blue line at the bottom is your bridge into the next slide. If you run long, shorten slides 2 and 5.",next:"Swipe to start."};
+const all=[intro,...C];
+const chapters=["Cover","Problem","Proof","Approach","Trust","Demo","Ask"];
+const w=chapters.map(c=>C.filter(x=>x.ch===c).reduce((s,x)=>s+(x.ch==="Demo"?20:x.sec),0));
+const rail=document.getElementById('rail');
+rail.innerHTML=chapters.map((c,i)=>`<li style="--w:${w[i]}" data-c="${c}"></li>`).join('');
+const deck=document.getElementById('deck');
+deck.innerHTML=all.map(c=>`<section class="pg${c.n===0?' cover':''}"><div class="wrap">
+<div class="no">${c.n===0?'3 min':String(c.n).padStart(2,'0')}</div>
+<p class="screen">${c.n===0?'':'On screen'}</p><h2>${c.title}</h2>
+${c.why?`<p class="why">${c.why}</p>`:''}
+<p class="say">${c.say}</p>
+${c.next?`<div class="out"><div><span>${c.n===0?'':'Then'}</span>${c.next}</div></div>`:''}
+</div></section>`).join('');
+const pages=[...deck.children],ch=document.getElementById('ch'),clock=document.getElementById('clock'),prev=document.getElementById('prev'),next=document.getElementById('next');
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(pages.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'});};
+const sync=()=>{cur=Math.round(deck.scrollLeft/deck.clientWidth);const c=all[cur];
+ ch.textContent=c.n===0?'Speaker script':`Slide ${c.n} of ${C.length} · ${c.ch}`;
+ clock.textContent=c.time;
+ const k=chapters.indexOf(c.ch);
+ [...rail.children].forEach((li,i)=>{li.className=i===k?'on':(k>i?'done':'')});
+ prev.disabled=cur===0;next.textContent=cur===pages.length-1?'Done':'Next';};
 deck.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
-document.getElementById('prev').onclick=()=>go(cur-1);
-document.getElementById('next').onclick=()=>go(cur+1);
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+addEventListener('resize',()=>deck.scrollTo({left:cur*deck.clientWidth}));
 sync();
 }
 </script></body></html>
