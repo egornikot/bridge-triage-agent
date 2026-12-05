@@ -473,3 +473,18 @@ def decisions() -> list[dict]:
     con = _dec_db(); con.row_factory = sqlite3.Row
     rows = [dict(r) for r in con.execute("select * from decisions order by ts desc")]; con.close()
     return rows
+
+
+# ---------------- recommended action (shared by the app, the Ask Grok prompt and prepare) ----------------
+REC = {"Silent drop": "repair", "Repeated": "repair", "Worse": "repair", "A: drop, no repair": "repair",
+       "Rating collapse": "rating", "Hidden deterioration": "inspect", "C: flood, no scour follow-up": "inspect",
+       "B: repair closed, rating still fell": "inspect", "Data freshness": "inspect"}
+
+def recommend(r) -> str:
+    """Load rating wins when an inspector asked for a re-rating or a finding is about load capacity."""
+    text = " ".join(f["text"] + " " + f.get("element", "") for f in r["flags"]).lower()
+    if "re-rating" in text or "rerating" in text or "load rating" in text or any(
+            x.get("sn") == r["sn"] and x.get("rerating_requested") for x in load_reports()):
+        return "rating"
+    a = REC.get(r["primary"]["check"], "inspect")
+    return "defer" if r["tier"] == "Next budget cycle" and a != "rating" else a

@@ -15,7 +15,8 @@ if __name__ == "__main__":
     print(f"{len(reps)} reports in {time.time()-t:.0f}s; scans read by Grok: {sum(1 for r in reps if (r.get('scan_read') or {}).get('findings'))}")
     engine.action_list(refresh=True)
     if online:
-        top = [r["bridge"] for r in engine.action_list(limit=6)]
-        for q in ["Which bridges need action first, and why?", "What does the inspector say about A-13-020?"] + [ASK_BRIDGE.format(b=b) for b in top]:
+        top = [(r["bridge"], engine.ACTIONS[engine.recommend(r)][0]) for r in engine.action_list(limit=8)]
+        top += [(r["bridge"], engine.ACTIONS[engine.recommend(r)][0]) for r in engine.action_list(limit=999) if r["bridge"] in ("A-13-020", "B-16-061")]
+        for q in ["Which bridges need action first, and why?", "What does the inspector say about A-13-020?"] + [ASK_BRIDGE.format(b=b, rec=rec) for b, rec in dict(top).items()]:
             a, tr = agent.ask(q); print("Q:", q, "| tools:", [x["tool"] for x in tr], "|", a[:160].replace("\n", " "))
     print(agent.summary_stats())

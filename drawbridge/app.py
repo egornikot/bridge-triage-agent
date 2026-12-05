@@ -184,14 +184,9 @@ def src_link(source):
             s = s.replace(esc(r["file"]), f'<a href="{REPO_DOCS}{r["path"].replace(chr(92), "/")}#page={page}" target="_blank">{esc(r["file"])}</a>', 1)
     return f'<div class="src">↗ {s}</div>'
 
-REC = {"Silent drop": "repair", "Repeated": "repair", "Worse": "repair", "A: drop, no repair": "repair",
-       "Rating collapse": "rating", "Hidden deterioration": "inspect", "C: flood, no scour follow-up": "inspect",
-       "B: repair closed, rating still fell": "inspect", "Data freshness": "inspect"}
-WHY = {"repair": "the inspector asked for it and nothing was done", "rating": "a federal rating fell to a level where load capacity is in question",
+WHY = {"repair": "the inspector asked for it and nothing was done", "rating": "the inspector or the federal file puts load capacity in question",
        "inspect": "the data disagrees with the last report, so eyes on site first", "defer": "no structural urgency, the spring window is cheaper"}
-def recommend(r):
-    a = REC.get(r["primary"]["check"], "inspect")
-    return "defer" if r["tier"] == "Next budget cycle" and a != "rating" else a
+recommend = engine.recommend
 
 ROWS = engine.action_list(weights=engine.WEIGHTS, limit=999)
 live = client.has_key() and not config.OFFLINE
@@ -368,7 +363,7 @@ def detail(r):
             cache = st.session_state.setdefault("ask_cache", {})
             if r["bridge"] not in cache:
                 with st.spinner(f"Grok is reviewing {r['bridge']}…"):
-                    try: cache[r["bridge"]] = agent.ask(agent.ASK_BRIDGE.format(b=r["bridge"]))
+                    try: cache[r["bridge"]] = agent.ask(agent.ASK_BRIDGE.format(b=r["bridge"], rec=engine.ACTIONS[recommend(r)][0]))
                     except Exception: cache[r["bridge"]] = (agent.offline_answer(r["bridge"], []), [])
             a, tr = cache[r["bridge"]]
             st.markdown(plain(a))

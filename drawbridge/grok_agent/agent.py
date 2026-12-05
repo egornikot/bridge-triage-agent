@@ -20,8 +20,8 @@ Rules:
 - If a page number is unknown, cite the file only; never write "p. unknown".
 - Be brief: plain sentences, no hype. Lead with the answer."""
 
-ASK_BRIDGE = ("I am the district bridge engineer deciding on {b} today. Call bridge_detail for {b}. In under 150 words: "
-              "what is wrong, the best option (approve repair, send inspector, load rating, defer to spring or not needed) and why, "
+ASK_BRIDGE = ("I am the district bridge engineer deciding on {b} today. Drawbridge recommends: {rec}. Call bridge_detail for {b}. In under 150 words: "
+              "what is wrong, whether you agree that {rec} is the best option (if not, say which and why), "
               "then the evidence as bullets: each inspector quote with file and page, rating changes with years, maintenance history. "
               "Say which facts are mock data. The engineer decides.")
 
