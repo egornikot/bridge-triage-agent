@@ -109,7 +109,7 @@ def offline_answer(q: str, trace: list) -> str:
         if "error" in d: return head + d["error"]
         p = d["profile"]
         lines = [f"**{bridge}**, {p['FACILITY_CARRIED_007'].strip()} over {p['FEATURES_DESC_006A'].strip()}, {p['TOWN']}. "
-                 f"{d['tier'] or 'No action flagged'}{f', score {d['score']}' if d['score'] else ''}. ADT {p['ADT_029']}. Ratings in the federal file: deck {p['DECK_COND_058']}, super {p['SUPERSTRUCTURE_COND_059']}, sub {p['SUBSTRUCTURE_COND_060']}."]
+                 f"{d['tier'] or 'No action flagged'}{(', score ' + str(d['score'])) if d['score'] else ''}. ADT {p['ADT_029']}. Ratings in the federal file: deck {p['DECK_COND_058']}, super {p['SUPERSTRUCTURE_COND_059']}, sub {p['SUBSTRUCTURE_COND_060']}."]
         for f in d["flags"][:6]:
             lines.append(f"- **{f['check']}** ({f['label']}): {f['text']}" + (f" “{f['quote']}”" if f["quote"] else "") + f" [{f['source']}]")
         return head + "\n".join(lines)
