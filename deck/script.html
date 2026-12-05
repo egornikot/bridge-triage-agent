@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drawbridge pitch script</title>
+<style>@font-face{font-family:Geist;src:url(fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
+<style>
+/* VOICE calm prompter for a nervous speaker
+   IDEA a teleprompter card deck, one slide per screen
+   PICTURE the spoken line itself, large
+   COLOUR app night: #060a12 ground, #e7edf5 ink, #4cb8f0 accent
+   TYPE Geist, 4 sizes; LAYOUT full-screen snap cards, swipe sideways */
+:root{color-scheme:dark;--bg:#060a12;--panel:#0d1626;--ink:#e7edf5;--mute:#8b98ab;--blue:#4cb8f0;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.5 Geist,system-ui,sans-serif;overflow:hidden}
+.deck{display:flex;height:100dvh;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;height:100dvh;scroll-snap-align:start;overflow-y:auto;padding:22px 22px 110px;display:flex;flex-direction:column;gap:14px;max-width:100vw}
+.top{display:flex;justify-content:space-between;align-items:baseline;color:var(--mute);font-size:15px}
+.top b{color:var(--blue);font-weight:600;font-size:16px}
+h2{margin:0;font-size:24px;line-height:1.2;font-weight:600;text-wrap:balance}
+.say{font-size:24px;line-height:1.55;font-weight:400}
+.say span{display:block;margin-bottom:10px}
+.say strong{color:#fff;font-weight:600;border-bottom:2px solid var(--blue)}
+.ru{margin-top:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--mute);font-size:16px}
+.ru::before{content:"Подсказка: ";color:var(--blue)}
+.intro .say{font-size:20px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%)}
+.nav button{flex:1;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 17px Geist,sans-serif}
+.nav button:focus-visible{outline:2px solid var(--blue)}
+.nav .n{flex:0 0 auto;color:var(--mute);font-size:15px;min-width:56px;text-align:center}
+@media(min-width:700px){.card{padding:40px max(6vw,40px) 120px}.say{font-size:30px}h2{font-size:30px}}
+</style></head><body>
+<main class="deck" id="deck"></main>
+<nav class="nav"><button id="prev" aria-label="Previous slide">← Back</button><span class="n" id="n">1/12</span><button id="next" aria-label="Next slide">Next →</button></nav>
+<script>
+{
+const S=[
+["Как читать","Drawbridge · 3 min","",["Свайп влево или кнопка Next: следующий слайд.","<strong>Подчёркнутые</strong> слова говорить с ударением.","Каждая строка = одна фраза, после неё короткая пауза.","Всего около 3:10. Если не успеваете, сократите слайды 2 и 5."],"",1],
+["1","Cover","8 s",["Hi, we are team Proxima.","This is <strong>Drawbridge</strong>.","It finds the bridge warnings that ratings <strong>miss</strong>,","and puts them in front of the engineer <strong>first</strong>."],"Спокойно, без спешки."],
+["2","A Fair rating hides decay","15 s",["Massachusetts has more than <strong>five thousand</strong> bridges.","<strong>465</strong> are rated <strong>Fair</strong>,","but on each, a quarter of a main element is already <strong>poor</strong> or <strong>severe</strong>.","They carry <strong>18 million</strong> trips <strong>every day</strong>.","The rating says “fine”.","The details say “<strong>not</strong> fine”."],"465 и 18 млн говорить медленно."],
+["3","One engineer, by hand","15 s",["Who has to catch this?","The <strong>District Bridge Engineer</strong>.","In Boston: <strong>772</strong> bridges,","about <strong>436</strong> reports a year,","<strong>eight</strong> every week.","Urgent findings must be acted on <strong>as soon as</strong> the report arrives.","<strong>One</strong> person.","<strong>By hand.</strong>","<strong>Every</strong> page."],"Последние три фразы с паузами."],
+["4","Ashfield","17 s",["Here is a <strong>real</strong> bridge.","Ashfield, Apple Valley Road, built in <strong>1939</strong>.","In July 2025 the inspector wrote:","“<strong>Severe section loss</strong> at beam 1.”","The beams went down to <strong>4</strong> out of 9,","and the inspector asked for a new load rating, priority <strong>HIGH</strong>.","But the federal file <strong>still</strong> says <strong>6</strong>.","The warning is in the <strong>words</strong>."],"Показать на фото балки. ASH-feeld."],
+["5","Great Barrington","10 s",["Ratings can stay <strong>flat</strong> for years.","This bridge was rated <strong>5</strong> for <strong>thirteen</strong> years.","In 2025 it dropped to <strong>2</strong>,","and was <strong>closed</strong>.","Lower is <strong>worse</strong>: nine is excellent, zero is failed."],"Обязательно сказать «lower is worse». BAR-ing-tun."],
+["6","Six factors","13 s",["Drawbridge ranks <strong>every</strong> bridge on <strong>six</strong> factors.","<strong>Condition</strong>: thirty percent.","<strong>Traffic</strong> and detour: twenty.","<strong>Deterioration</strong>, <strong>storms</strong>, and <strong>cost</strong>: fifteen each.","<strong>Crew</strong> and season: five.","The lower the rating, the <strong>higher</strong> the priority."],"Ровным темпом. deterioration = di-teer-ee-uh-RAY-shun."],
+["7","Five data steps","14 s",["Every flag goes through <strong>five</strong> steps.","<strong>Match</strong> each report to the right bridge.","<strong>Read</strong> every page; Grok reads the <strong>scans</strong>.","<strong>Check</strong> against the federal file and repairs.","<strong>Cite</strong>: the quote stays, linked to its page.","<strong>Log</strong>: who decided, when, which model.","The <strong>numbers</strong> come from fixed rules in code,","so the AI <strong>cannot</strong> make them up."],"Пять глаголов, пауза после каждого."],
+["8","Mock data","8 s",["To be clear:","the bridges, ratings and nine reports are <strong>public</strong>.","Work orders, crews and most reports are <strong>mock</strong> data,","there <strong>on purpose</strong>, to test every step.","In a pilot, we <strong>swap</strong> them for district records."],"Честно и спокойно."],
+["9","Today vs Drawbridge","10 s",["<strong>Today</strong>, the engineer reads every report, page by page.","With Drawbridge, the <strong>worst</strong> bridges come <strong>first</strong>.","A mismatch with the federal file is <strong>flagged</strong>.","An urgent finding stays flagged until someone <strong>acts</strong>.","And the proof is <strong>one click</strong> away."],"Показать на скриншот."],
+["10","Demo video","65 s",["Let’s see it."],"Стрелка вправо, видео стартует само. Молчать 65 секунд."],
+["11","Pilot · District 4","15 s",["Our ask:","a <strong>read-only pilot</strong> in MassDOT <strong>District 4</strong>.","It has the <strong>most hidden decay</strong> in the state:","<strong>137</strong> bridges, <strong>7.4 million</strong> trips a day.","Partner: MassDOT’s <strong>Bridge Section</strong>.","Owner: the <strong>District 4 Bridge Engineer</strong>.","Nothing changes until an engineer <strong>signs</strong>.","<strong>Thank you.</strong>"],"После «Thank you» пауза, не уходить сразу."]
+];
+const deck=document.getElementById('deck'),n=document.getElementById('n');
+deck.innerHTML=S.map(([no,t,sec,lines,ru,intro])=>`<section class="card${intro?' intro':''}"><div class="top"><b>${intro?'':'Slide '+no}</b><span>${sec}</span></div><h2>${intro?no+' · '+t:t}</h2><div class="say">${lines.map(l=>`<span>${l}</span>`).join('')}</div>${ru?`<div class="ru">${ru}</div>`:''}</section>`).join('');
+const cards=[...deck.children];let cur=0;
+const go=i=>{cur=Math.max(0,Math.min(cards.length-1,i));cards[cur].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});};
+const sync=()=>{cur=Math.round(deck.scrollLeft/deck.clientWidth);n.textContent=(cur+1)+'/'+cards.length;};
+deck.addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+sync();
+}
+</script></body></html>
