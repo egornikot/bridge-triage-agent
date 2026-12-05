@@ -145,10 +145,7 @@ def _pick_model(kind: str) -> str:
     env = os.environ.get("GROK_VISION_MODEL" if kind == "vision" else "GROK_TEXT_MODEL")
     if env:
         return env
-    models = grok_models()
-    pref = [m for m in models if m.startswith("grok") and ("vision" in m) == (kind == "vision")]
-    pref = pref or [m for m in models if m.startswith("grok")]
-    return sorted(pref)[-1]
+    return "grok-4.7"  # multimodal; override with GROK_TEXT_MODEL / GROK_VISION_MODEL
 
 
 def _call_grok(content: list, kind: str) -> tuple[dict, str]:
