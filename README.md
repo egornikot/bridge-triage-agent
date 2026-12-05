@@ -3,6 +3,8 @@
 <p align="center"><b>Raise it before it breaks.</b><br>An agent built on Grok that turns the pile of bridge inspection reports into the few decisions a MassDOT engineer has to make today, with the evidence attached.</p>
 <p align="center">Grok Bot Hackathon: Massachusetts Infrastructure · Bridges track · Dec 5, 2026<br>Hosted by <a href="https://www.enlaye.com">Enlaye</a> and La French Tech Boston, sponsored by Grok Bot · Team <b>Proxima</b></p>
 
+<p align="center"><b><a href="https://egornikot.github.io/bridge-triage-agent/">▶ Open the landing page: demo video, deck, live app</a></b></p>
+
 <p align="center"><img src="drawbridge/screenshots/1-briefing.png" width="900" alt="Drawbridge briefing"></p>
 
 > Hackathon exercise with public data and organizer-provided mock data. Not an official MassDOT inspection, rating or work order.
