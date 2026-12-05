@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/logo.svg" width="72" alt="Drawbridge logo"></p>
 <h1 align="center">Drawbridge</h1>
-<p align="center"><b>Raise it before it breaks.</b><br>A Grok agent that turns the pile of bridge inspection reports into the few decisions a MassDOT engineer has to make today, with the evidence attached.</p>
+<p align="center"><b>Raise it before it breaks.</b><br>An agent built on Grok that turns the pile of bridge inspection reports into the few decisions a MassDOT engineer has to make today, with the evidence attached.</p>
 <p align="center">Grok Bot Hackathon: Massachusetts Infrastructure · Bridges track · Dec 5, 2026<br>Hosted by <a href="https://www.enlaye.com">Enlaye</a> and La French Tech Boston, sponsored by Grok Bot · Team <b>Proxima</b></p>
 
 <p align="center"><img src="drawbridge/screenshots/1-briefing.png" width="900" alt="Drawbridge briefing"></p>
@@ -26,7 +26,7 @@ In the hackathon data alone:
 
 The user is the **District Bridge Engineer**. Every morning Drawbridge gives them an inbox, most urgent first:
 
-1. **Grok reads every report**, scans included (Grok vision). Each finding keeps its page and the inspector's words; quotes that are not on the page are dropped.
+1. **Every report is read.** Grok vision reads the scanned reports; digital reports are parsed by rules from the page text, and Grok can re-read all of them (`prepare --all`). Each finding keeps its page and the inspector's words, with a link to the page.
 2. **Drawbridge checks every bridge** against 33 years of federal ratings, element condition, storms, live weather alerts and stream gauges, and the work orders that followed.
 3. **For each bridge the engineer gets** Grok's brief, a recommended action and the evidence: the quote with a highlighted crop of the PDF page, photos, the rating history, the bridge profile (traffic, trucks, age, material, detour, last inspection, federal cost estimate) and the six ranking factors by name.
 4. **The engineer decides in one click**: Approve repair, Send inspector, Request load rating, Defer to spring, or Not needed. Or **Ask Grok** about that bridge first.
@@ -38,7 +38,7 @@ Grok reads and explains; plain Python rules make the safety calls; a named engin
 
 | | |
 |---|---|
-| **Grok API** (`grok_agent/client.py`) | text model reads digital reports, vision model reads scans, tool-calling agent answers questions about any bridge. Every call is cached so the demo never waits on the network. |
+| **Grok API** (`grok_agent/client.py`) | vision model reads the scanned reports, text model can re-read every report, and a tool-calling agent explains any bridge and answers questions. Every call is cached so the demo never waits on the network. |
 | **Grok Bot via MCP** (`grok_agent/mcp_server.py`) | the same tools exposed to Grok Bot: `action_list`, `bridge_detail`, `pending_approvals`, `summary_stats` (read-only) and `draft_work_order` (off by default, PENDING only, 10 per hour). Every call is audited. |
 
 ## The data, and how we handle it
@@ -53,7 +53,7 @@ Grok reads and explains; plain Python rules make the safety calls; a named engin
 
 What makes it trustworthy:
 
-- **Every claim points to a page.** Quotes are verified against the PDF text; the app links to the exact page.
+- **Every claim points to a page.** Quotes come from the page text (Grok's quotes are checked against it), and the app links to the exact page with the quote highlighted.
 - **The right bridge.** One bridge number can cover several structures, so reports are joined on BR. DEPT. NO. + B.I.N., and rating history on the structure number used each year.
 - **Public and mock data never mix silently.** Every flag, card and audit row carries its label.
 - **All 200 bridges, not only those with a PDF.** Rating collapse and hidden decay come from public federal data.
