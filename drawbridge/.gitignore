@@ -1,0 +1,6 @@
+.env
+*.sqlite
+*.reports.json
+__pycache__/
+.venv/
+Grokathon/
