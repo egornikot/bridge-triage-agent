@@ -43,7 +43,7 @@ page use null or "Unknown". Severity: Minor|Moderate|Severe|Critical. Urgency: I
 Ratings are NBI items 58 deck, 59 superstructure, 60 substructure, 61 channel, 62 culvert (0-9 or "N")."""
 
 SCHEMA_HINT = """JSON shape:
-{"bridge": "B-16-061", "structure_number": "...", "inspection_date": "YYYY-MM-DD", "inspection_type": "routine",
+{"bridge": "<BR. DEPT. NO. as printed on the report, like X-00-000>", "structure_number": "...", "inspection_date": "YYYY-MM-DD", "inspection_type": "routine",
  "ratings": {"58": 6, "59": 5}, "rerating_requested": false,
  "findings": [{"component": "SUPER", "element": "Beams/girders", "description": "...", "severity": "Critical",
    "urgency": "ASAP", "quantity": "3 FT", "page": 2, "quote": "exact words from the report"}],
@@ -86,11 +86,20 @@ def read_report(path, label: str = None, max_pages: int = 12) -> Report:
         fm = re.match(r"([A-Z]-\d\d-\d{3})_(\w{3})_", path.name)
         if fm:
             rep.bridge, rep.bin = fm.group(1), fm.group(2)
+        else:  # trust the page text over the model: find the BR. DEPT. NO. printed on page 1-2
+            txt = " ".join(t for _, t, _ in pages[:2])
+            pm = re.search(r"\b([A-Z])-(\d\d)-(\d{3})\b", txt)
+            rep.bridge = f"{pm.group(1)}-{pm.group(2)}-{pm.group(3)}" if pm else normalize_bridge(rep.bridge)
     except client.Offline:
         rep = rules_parse(path, label)
         rep.scanned_pages = scanned
     rep.findings = [f for f in rep.findings if _quote_ok(f, pages)] + [f for f in rep.findings if not _quote_ok(f, pages) and scanned]
     return rep
+
+def normalize_bridge(b):
+    """'P13011-9KM-MUN-BRI' or 'P13011' -> 'P-13-011'."""
+    m = re.match(r"\s*([A-Z])-?(\d\d)-?(\d{3})", (b or "").upper())
+    return f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else b
 
 def _strip_fences(s):
     return re.sub(r"^```(?:json)?|```$", "", s.strip(), flags=re.M).strip()

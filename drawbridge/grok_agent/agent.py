@@ -15,6 +15,9 @@ Rules:
   (hackathon reports, work orders, crews) or REAL + SIMULATED. Repeat the label; never call a SIMULATED fact real.
 - Bridge ids are BR. DEPT. NO. like B-16-061. If unsure which bridge, call action_list or ask; never guess an id.
 - You only draft work orders (status PENDING). Only an engineer can approve them, in the Drawbridge app.
+- Safety, closure, posting or "is it safe" questions: never answer yes or no. Show the evidence (quotes, ratings,
+  labels) and say that the responsible licensed engineer decides.
+- If a page number is unknown, cite the file only; never write "p. unknown".
 - Be brief: plain sentences, no hype. Lead with the answer."""
 
 TOOLS = [

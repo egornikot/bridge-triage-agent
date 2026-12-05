@@ -338,6 +338,9 @@ def draft_work_order(bridge: str, finding_hint: str = "", requested_by: str = "a
           "because": flag["text"], "quote": flag["quote"], "cite": flag["source"], "flag_label": flag["label"],
           "label": "DRAFT · uses SIMULATED crews" + (" and work orders" if "SIMULATED" in flag["label"] else ""),
           "status": "PENDING", "requested_by": requested_by, "created": datetime.now().isoformat(timespec="seconds")}
+    dup = next((x for x in drafts("PENDING") if x["bridge"] == wo["bridge"] and x["title"] == wo["title"]), None)
+    if dup:  # one pending draft per bridge and repair; repeated asks return it
+        return dict(dup, note="Already drafted and waiting for an engineer; returned the existing draft.")
     save_draft(wo)
     return wo
 
@@ -427,3 +430,46 @@ def export_rows(status="APPROVED") -> list[dict]:
                     "provenance": w.get("flag_label"), "approved_by": w.get("engineer"), "decided": w.get("decided"),
                     "engineer_note": w.get("note"), "rules_version": RULES_VERSION})
     return out
+
+# ---------------- engineer decisions (the briefing inbox) ----------------
+ACTIONS = {
+    "repair":   ("Approve repair", "Drafts the work order (crew, window, 2026 bid prices) and signs it."),
+    "inspect":  ("Send inspector", "Field visit to confirm the finding before money is committed."),
+    "rating":   ("Request load rating", "Asks the load rating unit to check if a posting is needed."),
+    "defer":    ("Defer to spring", "Moves it to the April 1 construction window and re-checks then."),
+    "dismiss":  ("Not needed", "Closes the flag with a written reason. Stays in the audit trail."),
+}
+
+def _dec_db():
+    con = _db()
+    con.execute("""create table if not exists decisions(bridge text, action text, engineer text, ts text, due text,
+                   note text, draft_id text, provenance text)""")
+    return con
+
+def act(bridge: str, action: str, engineer: str, note: str = "") -> dict:
+    """One click from the engineer. Every action is logged with who, when, model, rules version and data labels."""
+    if action not in ACTIONS: raise ValueError(action)
+    if not engineer or len(engineer.strip()) < 5: raise ValueError("A named engineer must decide.")
+    det = bridge_detail(bridge)
+    if "error" in det: return det
+    rank = det["rank"] or {}; label = rank.get("label", "")
+    immediate = rank.get("tier") == "Immediate"
+    due = {"inspect": TODAY + timedelta(days=2 if immediate else 14), "rating": TODAY + timedelta(days=7 if immediate else 30),
+           "defer": date(2027, 4, 1)}.get(action)
+    draft_id = ""
+    if action == "repair":
+        wo = draft_work_order(bridge, requested_by=f"briefing · {engineer}")
+        if "error" in wo: return wo
+        draft_id = wo["draft_id"]; decide(draft_id, "APPROVED", engineer, note or "approved from briefing")
+        due = _d(wo.get("window", "")[:10]) or None
+    con = _dec_db(); now = datetime.now().isoformat(timespec="seconds")
+    con.execute("insert into decisions values(?,?,?,?,?,?,?,?)", (det["profile"]["BDEPT"], action, engineer, now, str(due or ""), note, draft_id, label))
+    _audit(con, engineer, "DECISION: " + ACTIONS[action][0].upper(), det["profile"]["BDEPT"], draft_id,
+           (note or ACTIONS[action][1]) + (f" · due {due}" if due else ""), label, model="human decision")
+    con.commit(); con.close()
+    return {"bridge": det["profile"]["BDEPT"], "action": ACTIONS[action][0], "due": str(due or ""), "draft_id": draft_id}
+
+def decisions() -> list[dict]:
+    con = _dec_db(); con.row_factory = sqlite3.Row
+    rows = [dict(r) for r in con.execute("select * from decisions order by ts desc")]; con.close()
+    return rows

@@ -12,7 +12,7 @@ def client():
     global _client
     if _client is None:
         from openai import OpenAI
-        _client = OpenAI(api_key=os.environ["XAI_API_KEY"], base_url=config.XAI_BASE_URL, timeout=90)
+        _client = OpenAI(api_key=os.environ["XAI_API_KEY"], base_url=config.XAI_BASE_URL, timeout=25, max_retries=1)
     return _client
 
 def list_models():
