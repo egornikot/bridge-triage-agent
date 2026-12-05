@@ -1,0 +1,128 @@
+/* Drawbridge · финальный дек (консалтинговый формат) · статичные слайды 1920×1080
+   Заголовок слайда = вывод. Под ним факты и одна картинка. Палитра приложения Drawbridge, шрифт Geist (лёгкие веса, как в визуальной версии). */
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+:root { --bg:#060a12; --panel:#0d1626; --panel2:#111d31; --line:rgba(255,255,255,.10); --ink:#e7edf5; --body:#c9d4e2; --mute:#8b98ab; --blue:#4cb8f0; --deep:#1d6fa8; --real:#58d39b; --mock:#e9c46a; --hot:#ff6b6b; --paper:#f2f1ec; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #000; overflow: hidden; }
+body { font-family: "Geist", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+.deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform: translate(-50%, -50%) scale(var(--scale, 1)); }
+.slide { position: absolute; inset: 0; padding: 200px 140px 120px; display: none; flex-direction: column; gap: 36px; color: var(--body);
+  background: radial-gradient(1300px 760px at 88% -12%, rgba(29,111,168,.30), transparent 62%), var(--bg); overflow: hidden; }
+.slide.active { display: flex; }
+.notes { display: none !important; }
+/* шапка: номер раздела + заголовок-вывод */
+.kicker { position: absolute; top: 76px; left: 140px; right: 140px; display: flex; justify-content: space-between; font-family: "Geist Mono", monospace; font-size: 20px; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+.kicker span:last-child { color: var(--mute); }
+.title { position: absolute; top: 118px; left: 140px; right: 140px; font-size: 64px; font-weight: 500; letter-spacing: -.025em; line-height: 1.08; color: var(--ink); max-width: 28ch; }
+.body { position: absolute; top: 330px; left: 140px; right: 140px; bottom: 130px; }
+.foot { position: absolute; left: 140px; right: 140px; bottom: 64px; display: flex; justify-content: space-between; align-items: center; font-family: "Geist Mono", monospace; font-size: 19px; letter-spacing: .08em; color: var(--mute); text-transform: uppercase; }
+.pill { display: inline-block; font-family: "Geist Mono", monospace; font-size: 19px; letter-spacing: .1em; text-transform: uppercase; padding: 5px 14px; border-radius: 99px; border: 1px solid; }
+.real { color: var(--real); border-color: rgba(88,211,155,.45); }
+.mock { color: var(--mock); border-color: rgba(233,196,106,.55); border-style: dashed; }
+.big { font-size: 170px; font-weight: 400; letter-spacing: -.05em; line-height: .9; color: var(--ink); }
+.big small { font-size: 80px; letter-spacing: -.03em; }
+.lab { font-size: 32px; line-height: 1.3; color: var(--body); margin-top: 16px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 40px 44px; }
+.k { font-size: 44px; font-weight: 500; color: var(--ink); letter-spacing: -.01em; line-height: 1.15; }
+.v { font-size: 30px; color: var(--body); line-height: 1.35; margin-top: 10px; }
+.num { font-family: "Geist Mono", monospace; font-size: 22px; color: var(--blue); letter-spacing: .1em; }
+svg .draw { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* обложка */
+.cover h1 { position: absolute; top: 250px; left: 140px; font-size: 220px; font-weight: 500; letter-spacing: -.05em; color: var(--ink); line-height: .9; }
+.cover h1 em { font-style: normal; color: var(--blue); }
+.cover .lede { position: absolute; top: 500px; left: 140px; font-size: 44px; line-height: 1.3; color: var(--body); max-width: 34ch; }
+.bridge-art { position: absolute; left: 0; right: 0; bottom: 130px; height: 300px; color: var(--deep); }
+.bridge-art .deckline { stroke: var(--ink); stroke-width: 4; }
+
+/* карта */
+.map { position: absolute; right: 60px; top: 20px; width: 1000px; height: 520px; }
+.map circle { fill: #2a3a52; }
+.map circle.f { fill: var(--blue); }
+.side { position: absolute; left: 0; top: 0; width: 600px; display: flex; flex-direction: column; gap: 56px; }
+
+/* стопка отчётов */
+.stack { position: absolute; right: 120px; top: -30px; width: 520px; height: 600px; }
+.stack i { position: absolute; left: 0; width: 400px; height: 520px; background: var(--paper); border-radius: 6px; opacity: .94; transform: rotate(var(--r)); box-shadow: 0 2px 0 rgba(0,0,0,.4); }
+.stack i::before { content: ""; position: absolute; left: 40px; right: 40px; top: 56px; height: 400px; background: repeating-linear-gradient(to bottom, rgba(0,0,0,.14) 0 6px, transparent 6px 26px); }
+.trio { display: flex; gap: 72px; }
+
+/* страница отчёта */
+.page { position: absolute; right: 40px; top: -60px; width: 600px; height: 700px; background: var(--paper); color: #2b2b2b; border-radius: 4px; padding: 52px 50px; transform: rotate(1.6deg); box-shadow: 0 40px 100px rgba(0,0,0,.6); font-size: 22px; }
+.page .bar { height: 12px; background: rgba(0,0,0,.12); border-radius: 2px; margin: 0 0 18px; }
+.page .hl { font-size: 32px; line-height: 1.35; color: #111; margin: 26px 0; }
+.page .hl span { background: #ffe36e; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 4px; }
+.page .stamp { position: absolute; right: 40px; top: 36px; font-family: "Geist Mono", monospace; font-size: 19px; letter-spacing: .1em; border: 2px solid #9aa0a6; color: #6b7076; padding: 4px 10px; transform: rotate(-4deg); }
+.fair { font-size: 220px; font-weight: 500; letter-spacing: -.05em; line-height: .9; color: var(--ink); }
+
+/* таймлайн */
+.tl { position: relative; height: 260px; margin-top: 10px; }
+.tl .axis { position: absolute; left: 0; right: 0; top: 120px; height: 2px; background: var(--line); }
+.tl .dot { position: absolute; top: 106px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); background: var(--bg); }
+.tl .rep { position: absolute; top: 96px; left: -10px; width: 50px; height: 50px; border-radius: 50%; background: var(--hot); }
+.tl .lab2 { position: absolute; font-size: 22px; color: var(--body); white-space: nowrap; transform: translateX(-50%); }
+
+/* факторы */
+.factors { display: grid; grid-template-columns: 360px 1fr 120px; column-gap: 36px; row-gap: 0; align-items: center; }
+.factors > * { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.factors .n { font-size: 34px; color: var(--ink); font-weight: 500; }
+.factors .in { font-size: 28px; color: var(--body); }
+.factors .w { font-family: "Geist Mono", monospace; font-size: 28px; color: var(--blue); text-align: right; position: relative; }
+.factors .w i { position: absolute; right: 90px; top: 50%; height: 8px; transform: translateY(-50%); background: var(--blue); border-radius: 4px; opacity: .8; }
+
+/* поток данных */
+.flow5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
+.flow5::before { content: ""; position: absolute; left: 6%; right: 6%; top: 60px; height: 2px; background: var(--line); }
+.flow5 .st { position: relative; padding: 0 22px; }
+.flow5 .c { width: 120px; height: 120px; border-radius: 50%; border: 2px solid var(--ink); background: var(--bg); display: grid; place-items: center; margin-bottom: 30px; }
+.flow5 .c svg { width: 56px; height: 56px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.flow5 .grok .c { background: var(--ink); } .flow5 .grok .c svg { stroke: var(--bg); }
+
+/* сравнение */
+.vs { display: grid; grid-template-columns: 1fr 1.2fr; }
+.vs > * { padding: 26px 0; border-bottom: 1px solid var(--line); }
+.vs .h { border-bottom-color: var(--ink); font-family: "Geist Mono", monospace; font-size: 22px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.vs .h.hi { color: var(--blue); }
+.vs .no { font-size: 40px; color: var(--mute); }
+.vs .yes { font-size: 46px; color: var(--ink); font-weight: 500; }
+
+/* демо */
+.frame { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #000; box-shadow: 0 40px 120px rgba(0,0,0,.6); }
+.frame img, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.frame video:not([src]) { display: none; }
+
+.progress { position: fixed; left: 0; bottom: 0; height: 3px; width: 100%; z-index: 9; }
+.progress i { display: block; height: 100%; width: var(--p, 0%); background: var(--blue); }
+html.print, html.print body { overflow: visible; height: auto; background: var(--bg); }
+html.print .deck { position: static; transform: none; width: 1920px; height: auto; }
+html.print .slide { position: relative; display: flex; width: 1920px; height: 1080px; page-break-after: always; break-after: page; }
+html.print .progress { display: none; }
+.fair, .slide .lab { width: fit-content; max-width: 760px; }
+.bridge-art { width: 100%; }
+[data-title="Sources"] .panel { min-height: 420px; padding: 56px; display: flex; flex-direction: column; }
+[data-title="Sources"] .k { font-size: 56px; margin-top: auto !important; }
+[data-title="Sources"] .v { font-size: 34px; margin-top: 18px; }
+[data-title="Sources"] .panel .pill { align-self: flex-start; font-size: 22px; }
+[data-title="Data checks"] .body { top: 420px !important; }
+[data-title="Data checks"] .flow5 .k { font-size: 52px; } [data-title="Data checks"] .flow5 .v { font-size: 32px; }
+[data-title="Data checks"] .flow5 .c { width: 150px; height: 150px; } [data-title="Data checks"] .flow5::before { top: 75px; }
+/* v14: real example + rating history */
+.ex { display: grid; grid-template-columns: 820px 1fr; gap: 70px; top: 320px !important; }
+.photo { margin: 0; } .photo img { width: 820px; height: 560px; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); display: block; }
+.photo figcaption { font-family: "Geist Mono", monospace; font-size: 19px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin-top: 16px; }
+.cmp .row { display: grid; grid-template-columns: 1fr 150px; align-items: end; border-bottom: 1px solid var(--line); padding: 14px 0 18px; }
+.cmp .src { font-family: "Geist Mono", monospace; font-size: 20px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); grid-column: 1 / -1; }
+.cmp .score { font-size: 110px; font-weight: 500; letter-spacing: -.04em; line-height: 1; color: var(--ink); grid-column: 2; grid-row: 2 / 4; text-align: right; }
+.cmp .score small { font-size: 34px; color: var(--mute); font-weight: 400; }
+.cmp .row .what { grid-column: 1; grid-row: 2; }
+.cmp .hot .score { color: var(--hot); }
+.cmp .what { font-size: 28px; color: var(--body); line-height: 1.35; margin-top: 8px; } .cmp .what b { color: var(--hot); font-weight: 600; }
+.cmp .q { font-size: 36px; line-height: 1.3; color: var(--ink); margin: 30px 0 8px; border-left: 4px solid var(--hot); padding-left: 24px; }
+.hist { width: 100%; height: 470px; display: block; }
+.hist .gl { stroke: var(--line); stroke-width: 1.5; } .hist .ax, .hist .yr { fill: var(--mute); font: 22px "Geist Mono", monospace; } .hist .yr { text-anchor: middle; }
+.hist .b { fill: #2a3b55; } .hist .flat { fill: var(--blue); opacity: .85; } .hist .hotb { fill: var(--hot); }
+.hist .ann { fill: var(--ink); font: 500 30px Geist, sans-serif; } .hist .hotT { fill: var(--hot); }
+.hist .hotL { stroke: var(--hot); stroke-width: 2; stroke-dasharray: 4 6; }
+.foot a.live { color: var(--bg); background: linear-gradient(180deg,#fff,#cfeafb); padding: 12px 22px; border-radius: 12px; text-decoration: none; font-weight: 600; letter-spacing: .06em; }
+@media print { .foot a.live { display: none; } }
