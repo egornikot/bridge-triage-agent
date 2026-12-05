@@ -135,7 +135,7 @@ def triage_bridge(sn: str, slot: dict) -> dict:
     top = findings[0]["points"] if findings else 0
     extra = min(6, 2 * sum(1 for f in findings[1:] if f["severity"] in ("Severe", "Critical")))
     hard = {x["check"] for x in flags if not x.get("soft")}
-    gap = min(15, 5 * len(hard))
+    gap = min(15, 5 * len(hard))  # each distinct check that fires: silent drop, A, B, C, words vs rating, freshness
     rr = (cur or {}).get("rerating") or {}
     rr_high = rr.get("recommended") in (True, "true", "Y") and str(rr.get("priority", "")).upper() == "HIGH"
     if rr_high:
@@ -223,7 +223,8 @@ def summary(results: list[dict]) -> dict:
         "findings": sum(len(r["findings"]) for r in results),
         "immediate": sum(r["tier"] == "Immediate" for r in results),
         "spring": sum(r["tier"] == "Spring window" for r in results),
-        "unaddressed_urgent": sum(any(x["check"] == "A" and not x.get("soft") for x in r["flags"]) for r in results),
+        "unaddressed_urgent": sum(any(x["check"] == "Silent drop" and not x.get("soft") for x in r["flags"]) for r in results),
+        "flags_by_check": dict(__import__("collections").Counter(x["check"] for r in results for x in r["flags"] if not x.get("soft"))),
         "urgent_bridges": sum(any(f["severity"] in ("Severe", "Critical") or f["urgency"] in ("Immediate", "ASAP")
                                   for f in r["findings"] if f["severity"] != "Minor") for r in results),
     }

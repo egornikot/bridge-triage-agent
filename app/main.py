@@ -28,7 +28,7 @@ h1, h2, h3 {{color: {DARK}; letter-spacing: -0.01em;}}
 .quote {{border-left:4px solid {ACCENT};padding:10px 14px;background:#FBF8F3;font-size:1.05rem;margin:6px 0 4px 0;}}
 .src {{color:#5B6B7A;font-size:0.8rem;}}
 .prov {{font-size:0.7rem;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:6px;}}
-.p-PUBLIC {{background:#E3F1E7;color:#1E6B3A;}} .p-SIMULATED {{background:#EEE;color:#555;}}
+.p-PUBLIC {{background:#E3F1E7;color:#1E6B3A;}} .p-DERIVED {{background:#E4ECF7;color:#1F4E8C;}} .p-SIMULATED {{background:#EEE;color:#555;}}
 .disclaimer {{color:#7A5A00;background:#FFF7DB;padding:6px 10px;border-radius:6px;font-size:0.8rem;}}
 </style>""", unsafe_allow_html=True)
 
@@ -85,7 +85,7 @@ if page == "Action list":
     c[0].metric("Immediate", summ["immediate"])
     c[1].metric("Spring window", summ["spring"])
     c[2].metric("Bridges with urgent findings", summ["urgent_bridges"])
-    c[3].metric("…with no work order that fixes it", summ["unaddressed_urgent"])
+    c[3].metric("…with a silent drop (no work order that fixes it)", summ["unaddressed_urgent"])
 
     f1, f2, f3 = st.columns([2, 2, 3])
     tiers = f1.multiselect("Tier", list(triage.TIER_ORDER), default=["Immediate", "Spring window"])
@@ -125,8 +125,8 @@ elif page == "Bridge detail":
     rep, h = r["report"], r["headline"]
 
     st.markdown(f"## {r['bdept']} · {r['town']} {tier_badge(r['tier'])}", unsafe_allow_html=True)
-    st.caption(f"{r['carries']} over {r['crosses']} · built {r['year_built']} · District {int(r['district'])} · "
-               f"{r['adt']:,} vehicles/day · NBI {r['structure_number']}")
+    st.markdown(f"<span class='src'>{r['carries']} over {r['crosses']} · built {r['year_built']} · District {int(r['district'])} · "
+               f"{r['adt']:,} vehicles/day · NBI {r['structure_number']}</span> {prov('DERIVED')}", unsafe_allow_html=True)
 
     left, right = st.columns([3, 2])
     with left:
@@ -159,7 +159,7 @@ elif page == "Bridge detail":
             st.progress(min(1.0, f["points"] / f["max"]) if f["max"] else 0.0)
             st.caption(f["why"])
 
-        st.markdown("#### Ratings over time (lowest of deck / super / sub)")
+        st.markdown("#### Ratings over time (lowest of deck / super / sub) " + prov("DERIVED"), unsafe_allow_html=True)
         if r["history"]:
             import altair as alt
             hist = pd.DataFrame(r["history"], columns=["year", "lowest rating"])
@@ -170,7 +170,7 @@ elif page == "Bridge detail":
                 tooltip=["year", "lowest rating", "source"])
             st.altair_chart(ch.properties(height=190), use_container_width=True)
         fr = r["file_ratings"]
-        st.caption("Bridge file (NBI): deck {deck} · super {super} · sub {sub} · channel {channel}".format(**fr)
+        st.caption("Federal bridge file (NBI, DERIVED): deck {deck} · super {super} · sub {sub} · channel {channel}".format(**fr)
                    + "  |  Newest report: " + " · ".join(f"{k} {v}" for k, v in rep["ratings"].items() if v != "N"))
 
     st.markdown("#### Memory: earlier reports on this bridge")
@@ -182,7 +182,7 @@ elif page == "Bridge detail":
 
     c1, c2, c3 = st.columns(3)
     with c1:
-        st.markdown("#### Work orders since the report")
+        st.markdown("#### Work orders since the report " + prov("SIMULATED"), unsafe_allow_html=True)
         wo = data.work_orders_for(r["structure_number"])
         wo = wo[wo["DATE_OPENED"] >= pd.Timestamp(rep["date"])]
         st.dataframe(wo[["DATE_OPENED", "WORK_TYPE", "STATUS", "CREW"]].assign(
@@ -215,10 +215,11 @@ elif page == "Bridge detail":
             st.write("Project table not checked.")
         tw = (triage.external.seeds().get("twins") or {}).get(r["bdept"])
         if tw:
-            st.info(f"Twin bridge {tw['bdept']}: {tw['note']}")
+            st.info(tw["note"])
         lo, hi = r["urgent_cost"]
         if hi:
-            st.write(f"Urgent work estimate: **${lo:,.0f} – ${hi:,.0f}** (2026 MassDOT bid prices)")
+            st.markdown(f"Urgent work estimate: **${lo:,.0f} – ${hi:,.0f}** (2026 MassDOT bid prices) {prov('DERIVED')}",
+                        unsafe_allow_html=True)
         st.caption(p["source"])
 
     st.button("Draft the work order →", type="primary", on_click=go, args=("Work order", bd))
@@ -253,7 +254,7 @@ elif page == "Work order":
         with b:
             st.markdown(f"**Crew:** {d['crew']}  \n**Earliest start:** {d['earliest_start']}")
             st.caption(d["why_this_date"])
-            st.markdown(f"**Estimate:** {d['estimate']}")
+            st.markdown(f"**Estimate:** {d['estimate']} {prov('DERIVED')}", unsafe_allow_html=True)
             st.caption(d["estimate_basis"])
             st.markdown(f"**Priority score:** {d['score']:.0f} / 100")
     note = st.text_input("Engineer note (optional)")
@@ -295,9 +296,16 @@ Every score is the sum of six factors. Every weight is visible; an engineer can 
 **Tiers.** *Immediate*: a Critical finding, Immediate urgency, or an inspector's HIGH rerating request.
 *Spring window*: Severe or ASAP findings. *Next budget cycle*: the rest.
 
-**Checks.** A: urgent finding with no work order that could fix it. B: the words say worse than the rating.
-C: the bridge file does not match the newest report. Silent drop: a Severe finding vanished with no repair.
-Freshness: inspection overdue or file older than the report.
+**Checks.**
+- *Silent drop*: an ASAP/Immediate or Severe/Critical finding with no work order since the report that could fix it.
+- *A*: a component rating dropped in the last 10 years and no repair work order on that component since.
+- *B* (phantom closure): a repair work order was closed, and the next rating on that component still fell.
+- *C*: a county flood in the last two years, the bridge is over water with scour/channel risk, and no debris or shoring work order since.
+- *Words vs rating*: the inspector calls a component Critical/Severe while it is rated Fair or better.
+- *Data freshness*: report contradicts the federal file, the file lags the report, rerating requested, or inspection overdue.
+
+**Labels.** PUBLIC = real records (NBI via MassDOT, NOAA, USGS, Ashfield reports). DERIVED = organizers' processed real data
+(bridge file, rating history, elements, 2026 bid prices). SIMULATED = synthetic reports, work orders, crews.
 """)
     st.dataframe(pd.DataFrame([{"Rank": r["rank"], "Bridge": r["bdept"], "Town": r["town"], "Tier": r["tier"],
                                 "Score": r["score"], **{f["factor"]: f["points"] for f in r["factors"]}}
