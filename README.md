@@ -9,7 +9,7 @@
 
 ## The problem
 
-MassDOT owns thousands of bridges. Each one is inspected at least every two years, and each inspection is a PDF, some of them scans.
+MassDOT District 6 alone has 772 bridges and about 436 inspection reports a year. Statewide, 465 bridges rated "Fair" have at least 25% of a main element in poor or severe condition, and they carry 18 million trips a day. Each one is inspected at least every two years, and each inspection is a PDF, some of them scans.
 **Reports pile up faster than engineers can act on them.** An urgent finding can sit on page 3 of a PDF while the bridge carries 66,000 vehicles a day,
 and a bridge rated "Fair" can hide a beam with severe section loss. Missing one costs more than money: closures, detours and delayed projects.
 
@@ -18,7 +18,7 @@ In the hackathon data alone:
 | | |
 |---|---|
 | **200** real Massachusetts bridges, ratings since 1992 | public data (NBI) |
-| **99** inspection reports read, **310** findings with page and quote | mock data + 6 real town reports |
+| **99** inspection reports read, **310** findings with page and quote | mock data + 9 real town reports |
 | **24 of 25** bridges with urgent findings got no matching work order within 90 days | mock work orders |
 | **11** bridges whose federal rating collapsed, **25** "Fair" bridges hiding decay | public data |
 
