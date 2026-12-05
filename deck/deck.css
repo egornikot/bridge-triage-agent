@@ -148,3 +148,21 @@ html.print .progress { display: none; }
 .who { top: 850px; } .who p { display: grid; grid-template-columns: 130px 1fr; }
 .plab { left: 560px; top: 10px; white-space: nowrap; }
 .plab { left: 370px; top: 40px; } .who { top: 740px; }
+/* v18 */
+.plain { margin-top: 70px; font-size: 32px; color: var(--ink); max-width: 46ch; line-height: 1.35; }
+.stays { font-size: 26px; color: var(--body); display: flex; align-items: center; gap: 22px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+.stays .pill { flex: none; }
+.swap { display: grid; grid-template-columns: 1fr 90px 1fr; margin-top: 18px; }
+.swap > p { padding: 20px 0; border-bottom: 1px solid var(--line); font-size: 36px; }
+.swap .h { font-family: "Geist Mono", monospace; font-size: 20px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); border-bottom-color: var(--ink); }
+.swap .h.hi { color: var(--blue); }
+.swap .m { color: var(--mock); } .swap .m::before { content: ""; display: inline-block; width: 14px; height: 14px; border: 2px dashed var(--mock); border-radius: 4px; margin-right: 18px; vertical-align: 2px; }
+.swap .r { color: var(--ink); font-weight: 500; } .swap .r::before { content: ""; display: inline-block; width: 14px; height: 14px; background: var(--real); border-radius: 4px; margin-right: 18px; vertical-align: 2px; }
+.swap .ar { color: var(--blue); text-align: center; font-size: 40px; }
+.swap + .plain { margin-top: 40px; font-size: 28px; color: var(--body); }
+.cmpx { display: grid; grid-template-columns: 1fr 520px; gap: 60px; top: 350px !important; align-items: start; }
+.vs2 .no { font-size: 30px; } .vs2 .yes { font-size: 32px; } .vs2 > * { padding: 20px 0; }
+.shot { margin: 0; } .shot img { width: 520px; border-radius: 16px; border: 1px solid var(--line); display: block; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.shot figcaption { font-family: "Geist Mono", monospace; font-size: 19px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin-top: 14px; }
+.cmpx { grid-template-columns: 1fr 620px; gap: 50px; } .shot img { width: 620px; }
+.vs2 { grid-template-columns: 1fr 1fr; column-gap: 30px; } .vs2 .no { font-size: 28px; } .vs2 .yes { font-size: 30px; }

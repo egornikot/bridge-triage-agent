@@ -93,46 +93,51 @@
   </section>
 
   <section class="slide" data-title="Data checks" data-max-words="70">
-    <div class="kicker"><span>06 · Data handling</span><span>Python for every number · Grok for reading and explaining</span></div>
-    <h2 class="title" style="max-width:24ch">Python handles every number. Grok reads the scans and explains.</h2>
-    <div class="body" style="top:400px">
+    <div class="kicker"><span>06 · Data handling</span></div>
+    <h2 class="title" style="max-width:26ch">Every flag goes through five data steps before the engineer sees it.</h2>
+    <div class="body" style="top:390px">
       <div class="flow5">
-        <div class="st"><div class="c"><svg viewBox="0 0 64 64"><path d="M26 38a10 10 0 0 0 14 0l8-8a10 10 0 0 0-14-14l-3 3M38 26a10 10 0 0 0-14 0l-8 8a10 10 0 0 0 14 14l3-3"/></svg></div><p class="k">Join</p><p class="v">Bridge no. + BIN</p><p class="who2">Python</p></div>
-        <div class="st grok"><div class="c"><svg viewBox="0 0 64 64"><path d="M16 8h22l10 10v38H16z"/><path d="M24 28h18M24 36h18M24 44h12"/></svg></div><p class="k">Read</p><p class="v">Rules for text, vision for scans</p><p class="who2">Python + Grok</p></div>
-        <div class="st"><div class="c"><svg viewBox="0 0 64 64"><path d="M14 34l12 12 24-26"/></svg></div><p class="k">Check</p><p class="v">Rules vs federal file and work orders</p><p class="who2">Python</p></div>
-        <div class="st"><div class="c"><svg viewBox="0 0 64 64"><path d="M12 52h40M18 44V30M30 44V18M42 44V26"/></svg></div><p class="k">Rank</p><p class="v">Six factors, same input, same score</p><p class="who2">Python</p></div>
-        <div class="st grok"><div class="c"><svg viewBox="0 0 64 64"><path d="M10 14h44v28H30l-12 10V42h-8z"/></svg></div><p class="k">Explain</p><p class="v">Brief and answers, quoted, linked</p><p class="who2">Grok</p></div>
+        <div class="st"><div class="c"><svg viewBox="0 0 64 64"><path d="M26 38a10 10 0 0 0 14 0l8-8a10 10 0 0 0-14-14l-3 3M38 26a10 10 0 0 0-14 0l-8 8a10 10 0 0 0 14 14l3-3"/></svg></div><p class="k">Match</p><p class="v">Each report to the right bridge</p></div>
+        <div class="st grok"><div class="c"><svg viewBox="0 0 64 64"><path d="M16 8h22l10 10v38H16z"/><path d="M24 28h18M24 36h18M24 44h12"/></svg></div><p class="k">Read</p><p class="v">Every page, scans by Grok</p></div>
+        <div class="st"><div class="c"><svg viewBox="0 0 64 64"><path d="M14 34l12 12 24-26"/></svg></div><p class="k">Check</p><p class="v">Against the federal file and repairs</p></div>
+        <div class="st"><div class="c"><svg viewBox="0 0 64 64"><path d="M20 14h-6v36h6M44 14h6v36h-6"/><path d="M26 26h12M26 34h12"/></svg></div><p class="k">Cite</p><p class="v">Quote kept, linked to its page</p></div>
+        <div class="st"><div class="c"><svg viewBox="0 0 64 64"><path d="M14 8h36v48H14z"/><path d="M22 22h20M22 32h20M22 42h12"/></svg></div><p class="k">Log</p><p class="v">Who decided, when, which model</p></div>
       </div>
+      <p class="plain">The numbers come from fixed rules in code, so the AI cannot make them up.</p>
     </div>
-    <div class="foot"><span>Every flag labelled public or mock · every decision logged: who, when, model</span></div>
-    <aside class="notes">How we handle data. Grok is not the whole system. Python code does every step that needs to be exact. Join: each report is matched to the right bridge by bridge number plus BIN. Read: rules parse the digital reports; Grok vision reads the scanned ones. Check: Python rules compare the reports with the federal file, the rating history and the work orders, for example an urgent finding with no follow-up in 90 days, or a report that disagrees with the federal file. Rank: six factors, computed in Python, so the same input always gives the same score. Explain: only then Grok writes the brief and answers questions, quoting the report and linking the page. Grok never makes up the numbers.</aside>
+    <aside class="notes">How we handle data, in five steps. Match: each report goes to the right bridge, even when one number covers several structures. Read: every page; Grok reads the scanned ones. Check: the report is compared with the federal file and the repair history. Cite: every finding keeps its quote and a link to its page. Log: who decided, when, and with which model. The numbers come from fixed rules in our code, not from the AI, so Grok cannot make them up. Grok reads the scans and explains.</aside>
   </section>
 
-  <section class="slide" data-title="Sources" data-max-words="70">
+  <section class="slide" data-title="Sources" data-max-words="80">
     <div class="kicker"><span>07 · Data handling</span></div>
-    <h2 class="title" style="max-width:24ch">Mock data stays in on purpose, and every flag says so.</h2>
-    <div class="body">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px">
-        <div class="panel"><span class="pill real">Public data</span><p class="k" style="margin-top:28px">200 real bridges</p><p class="v">Federal ratings since 1992 · 9 real inspection reports · 553 bid prices · NOAA storms</p></div>
-        <div class="panel"><span class="pill mock">Mock data</span><p class="k" style="margin-top:28px">Work orders, crews, most reports</p><p class="v">Kept to stress-test the workflow, catch rule breaks and bugs, and show the full loop</p></div>
+    <h2 class="title" style="max-width:34ch">Mock data tests the full workflow. A pilot swaps it for district records.</h2>
+    <div class="body" style="top:360px">
+      <div class="stays"><span class="pill real">Public data · stays</span>200 real bridges · federal ratings since 1992 · 9 real inspection reports · bid prices · storms</div>
+      <div class="swap">
+        <p class="h"><span class="pill mock">Mock data · today</span></p><p></p><p class="h hi">District records · in a pilot</p>
+        <p class="m">Work orders</p><p class="ar">→</p><p class="r">District work orders</p>
+        <p class="m">Crew calendars</p><p class="ar">→</p><p class="r">District crew schedules</p>
+        <p class="m">Most inspection reports</p><p class="ar">→</p><p class="r">District inspection reports</p>
       </div>
+      <p class="plain">Why it is there: to test every step, catch rule breaks and bugs. Every flag says which data it used.</p>
     </div>
-    <div class="foot"><span>A pilot swaps the mock files for the district's own records</span></div>
-    <aside class="notes">We are open about mock data. The bridges, ratings, traffic, bid prices, storms and nine inspection reports are public. Work orders, crew calendars and most report PDFs are the organisers' mock data. We keep them on purpose: they let us stress-test the whole workflow, catch rule breaks and bugs, and show the loop from report to signed decision. Every flag in the app says public data, mock data or both. In a pilot, the mock files are replaced by the district's own records.</aside>
+    <aside class="notes">We are open about mock data. The bridges, ratings, nine inspection reports, bid prices and storms are public, and they stay. Work orders, crew calendars and most reports are the organisers' mock data. We keep them on purpose: they let us run the whole workflow, test every step, and catch rule breaks and bugs. Every flag says which data it used. In a pilot, the mock files are swapped for the district's own records.</aside>
   </section>
 
-  <section class="slide" data-title="Not a chatbot" data-max-words="80">
-    <div class="kicker"><span>08 · How the engineer uses it</span></div>
-    <h2 class="title" style="max-width:24ch">One desk to find, see and decide, with an audit of what was missed.</h2>
-    <div class="body" style="top:380px">
-      <div class="os3">
-        <div><p class="k">Find</p><p class="v">Search any bridge · profile, traffic, build year, photos</p></div>
-        <div><p class="k">See</p><p class="v">Ranked inbox · rating history · the quote on its page</p></div>
-        <div><p class="k">Decide</p><p class="v">Approve, send inspector, load rating, defer · signed and logged</p></div>
+  <section class="slide" data-title="Not a chatbot" data-max-words="90">
+    <div class="kicker"><span>08 · Today vs Drawbridge</span></div>
+    <h2 class="title" style="max-width:26ch">Today the engineer hunts for problems. Drawbridge brings them to the top.</h2>
+    <div class="body cmpx">
+      <div class="vs vs2">
+        <p class="h">Today, by hand</p><p class="h hi">With Drawbridge</p>
+        <p class="no">Read every report, page by page</p><p class="yes">Worst bridges first, warning on top</p>
+        <p class="no">Report and federal file disagree, unnoticed</p><p class="yes">Mismatch flagged, both numbers shown</p>
+        <p class="no">Urgent finding, no repair, lost in the pile</p><p class="yes">Stays flagged until someone acts</p>
+        <p class="no">Hunt for the page that proves it</p><p class="yes">Quote linked to its page</p>
       </div>
-      <div class="audit"><span>Audit</span>Urgent findings with no follow-up · reports that disagree with the federal file · floods with no scour check</div>
+      <figure class="shot"><img src="media/app-ashfield.png" alt="Drawbridge flags the Ashfield mismatch with the quote and its page"><figcaption>Ashfield, flagged in the app</figcaption></figure>
     </div>
-    <aside class="notes">This is how the District Bridge Engineer uses it: as one desk. Find: search any bridge and see its profile, traffic, build year and photos. See: a ranked inbox, the rating history, and the inspector's quote on its page. Decide: approve a repair, send an inspector, request a load rating or defer; every decision is signed and logged. And it audits the past: it surfaces urgent findings that never got a follow-up, reports that disagree with the federal file, and floods with no scour check. Nothing happens until the engineer signs.</aside>
+    <aside class="notes">Today versus Drawbridge. Today the engineer reads every report page by page; with Drawbridge the worst bridges come first, with the warning on top. Today, when a report and the federal file disagree, nobody may notice; we flag the mismatch and show both numbers. Today, an urgent finding with no repair can get lost in the pile; we keep it flagged until someone acts. And instead of hunting for the page that proves it, the quote links straight to its page. Nothing happens until the engineer signs.</aside>
   </section>
 
   <section class="slide" data-title="Demo">
