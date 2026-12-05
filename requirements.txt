@@ -1,0 +1,7 @@
+openai>=1.40
+pymupdf>=1.24
+pydantic>=2.7
+pandas>=2.2
+streamlit>=1.40
+requests>=2.32
+fastmcp>=2.0
