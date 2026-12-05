@@ -162,6 +162,7 @@ def plain(x):
     t = _re.sub(r"\bREAL \+ SIMULATED\b", "public + mock data", t)
     t = _re.sub(r"\bSIMULATED\b(?!_)", "mock data", t)
     t = _re.sub(r"\bsimulated\b(?!_)", "mock", t)
+    t = _re.sub(r"\bPUBLIC\b(?!_)", "public data", t)
     return _re.sub(r"\bREAL\b(?!_)", "public data", t)
 def esc(x): return html.escape(plain(x))
 def pill(label):
