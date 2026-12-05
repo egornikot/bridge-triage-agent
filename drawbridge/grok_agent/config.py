@@ -22,7 +22,27 @@ def _find_data():
               ROOT.parent.parent / "Grokathon" / "data" / "bridges"):
         if (c / "bridges.sqlite").exists():
             return c
-    return ROOT / "Grokathon" / "data" / "bridges"
+    target = ROOT / "Grokathon" / "data" / "bridges"
+    _download_data(target)
+    return target
+
+def _download_data(target):
+    # Hosted demo (e.g. Streamlit Cloud): fetch Enlaye/Grokathon data/bridges once if it is not on disk.
+    if (target / "bridges.sqlite").exists() or os.environ.get("NO_DATA_DOWNLOAD") == "1":
+        return
+    import io, tarfile, urllib.request
+    url = "https://codeload.github.com/Enlaye/Grokathon/tar.gz/refs/heads/main"
+    try:
+        with urllib.request.urlopen(url, timeout=300) as r:
+            data = r.read()
+        with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tf:
+            for m in tf.getmembers():
+                parts = m.name.split("/", 1)
+                if len(parts) == 2 and parts[1].startswith("data/bridges/") and (m.isfile() or m.isdir()):
+                    m.name = parts[1]
+                    tf.extract(m, target.parent.parent, filter="data") if hasattr(tarfile, "data_filter") else tf.extract(m, target.parent.parent)
+    except Exception as e:
+        print("Could not download hackathon data:", e)
 BRIDGES_DIR = _find_data()
 SQLITE = Path(os.environ.get("BRIDGES_SQLITE", BRIDGES_DIR / "bridges.sqlite"))
 # Our own cache/audit DB, kept separate so we never write into the organizers' file
