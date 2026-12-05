@@ -101,7 +101,7 @@ def work_orders_for(structure_number: str) -> pd.DataFrame:
 def rating_history() -> pd.DataFrame:
     df = _read("DERIVED_rating_history.csv")
     keep = ["NBI_YEAR", "CURRENT_STRUCTURE_NUMBER_008", "DECK_COND_058", "SUPERSTRUCTURE_COND_059",
-            "SUBSTRUCTURE_COND_060", "CHANNEL_COND_061", "CULVERT_COND_062"]
+            "SUBSTRUCTURE_COND_060", "CHANNEL_COND_061", "CULVERT_COND_062", "DATE_OF_INSPECT_090"]
     df = df[keep].copy()
     df["NBI_YEAR"] = df["NBI_YEAR"].astype(int)
     return df

@@ -36,7 +36,7 @@ COND = ["DECK_COND_058", "SUPERSTRUCTURE_COND_059", "SUBSTRUCTURE_COND_060", "CH
 def bridge_profile(sn: str) -> dict:
     r = _rows(f"""select STRUCTURE_NUMBER_008, TOWN, FACILITY_CARRIED_007, FEATURES_DESC_006A, YEAR_BUILT_027,
                  ADT_029, PERCENT_ADT_TRUCK_109, DETOUR_KILOS_019, SCOUR_CRITICAL_113, BRIDGE_CONDITION,
-                 LOWEST_RATING, {', '.join(COND)}, LAT_016, LONG_017
+                 LOWEST_RATING, OPEN_CLOSED_POSTED_041, {', '.join(COND)}, LAT_016, LONG_017
                  from derived_bridges where STRUCTURE_NUMBER_008=?""", (sn,))
     if not r:
         return {}
@@ -44,7 +44,7 @@ def bridge_profile(sn: str) -> dict:
     return d
 
 def rating_history(sn: str) -> list:
-    rows = _rows(f"""select NBI_YEAR, {', '.join(COND[:4])} from derived_rating_history
+    rows = _rows(f"""select NBI_YEAR, DATE_OF_INSPECT_090, {', '.join(COND[:4])} from derived_rating_history
                     where CURRENT_STRUCTURE_NUMBER_008=? order by NBI_YEAR""", (sn,))
     # keep only years where something changed, plus first and last
     out, prev = [], None
