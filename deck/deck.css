@@ -166,3 +166,6 @@ html.print .progress { display: none; }
 .shot figcaption { font-family: "Geist Mono", monospace; font-size: 19px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin-top: 14px; }
 .cmpx { grid-template-columns: 1fr 620px; gap: 50px; } .shot img { width: 620px; }
 .vs2 { grid-template-columns: 1fr 1fr; column-gap: 30px; } .vs2 .no { font-size: 28px; } .vs2 .yes { font-size: 30px; }
+.hist .ln { fill: none; stroke: #2f5f84; stroke-width: 3; }
+.hist .d { fill: var(--bg); stroke: #6f8bab; stroke-width: 3; } .hist .d5 { fill: var(--blue); } .hist .dh { fill: var(--hot); }
+.hist .sm { fill: var(--mute); font: 22px Geist, sans-serif; }

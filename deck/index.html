@@ -67,12 +67,13 @@
     <aside class="notes">0:35–0:50. A real bridge: Schoolhouse No. 13, Apple Valley Road over Clesson Brook in Ashfield, steel beams from 1939, posted for weight. The July 2025 inspection report drops the superstructure from 6 to 4 and asks for a high-priority load re-rating: severe section loss at beam 1. The federal file still carries 6, and the load rating dates from 2020. That warning lives in a PDF, not in the number anyone sorts by. Everything on this slide is public data.</aside>
   </section>
 
-  <section class="slide" data-title="Rating collapse" data-max-words="60">
-    <div class="kicker"><span>04 · Cost of a miss</span><span>Great Barrington · Brookside Rd over the Housatonic · built 1949</span></div>
-    <h2 class="title" style="max-width:24ch">A rating can sit still for 13 years, then collapse in one inspection.</h2>
-    <div class="body"><svg class="hist" id="hist" viewBox="0 0 1640 470"></svg></div>
-    <div class="foot"><span><span class="pill real">Public data</span></span><span>Superstructure condition, federal file 1997–2025 · 9 = excellent, 0 = failed</span></div>
-    <aside class="notes">0:50–1:00. Great Barrington, Brookside Road over the Housatonic. The superstructure sat at 5, Fair, from 2012 to 2024. In 2025 it went to 2 and the bridge was closed. On this scale lower is worse: 9 is excellent, 0 is failed. A number that does not move tells the engineer nothing; the reports in between do. Public data.</aside>
+  <section class="slide" data-title="Rating collapse" data-max-words="70">
+    <div class="kicker"><span>04 · Why the number is not enough</span><span>Great Barrington · Brookside Rd over the Housatonic · built 1949</span></div>
+    <h2 class="title" style="max-width:26ch">Six inspections in a row said 5. The next one closed the bridge.</h2>
+    <div class="body" style="top:330px"><svg class="hist" id="hist" viewBox="0 0 1640 430"></svg>
+      <p class="plain" style="margin-top:26px;font-size:28px;max-width:60ch">A flat rating is not a safe bridge. Drawbridge also reads part-by-part condition and the inspector’s words.</p></div>
+    <div class="foot"><span><span class="pill real">Public data</span></span><span>Superstructure rating at each inspection · 0–9, lower is worse</span></div>
+    <aside class="notes">The bridge was inspected on schedule, every two years. From 2011 to 2021, six inspections in a row gave the superstructure a 5. The next inspection, in April 2024, gave it a 2, and the bridge was closed. The rating is one number per inspection, from 0 to 9, and it stays flat until the damage crosses a threshold. A flat rating is not a safe bridge, which is why Drawbridge also reads part-by-part condition data and the inspector's own words. Public data: federal bridge file.</aside>
   </section>
 
   <section class="slide" data-title="Six factors" data-max-words="60">
@@ -175,14 +176,16 @@
 <script>
 document.getElementById('map').innerHTML = window.MAP.map(([x, y, f]) => `<circle cx="${x}" cy="${y}" r="${f === 1 ? 6 : 2.4}" class="${f === 1 ? 'f' : ''}"/>`).join('');
 document.getElementById('stack').innerHTML = Array.from({ length: 12 }, (_, k) => `<i style="--r:${(Math.sin(k * 2.1) * 5).toFixed(1)}deg;top:${k * 7}px;left:${(Math.cos(k * 1.7) * 22).toFixed(0)}px"></i>`).join('');
-// G-11-008 superstructure, DERIVED_rating_history.csv (public NBI), 1997..2025
-const ser = '67777777777777755555555555552'.split('').map(Number), H = document.getElementById('hist');
-let g = ''; [9, 7, 5, 3, 0].forEach(v => { const y = 20 + (9 - v) * 44; g += `<line x1="70" x2="1640" y1="${y}" y2="${y}" class="gl"/><text x="40" y="${y + 9}" class="ax">${v}</text>`; });
-ser.forEach((v, k) => { const x = 90 + k * 53, y = 20 + (9 - v) * 44, last = k === ser.length - 1;
-  g += `<rect x="${x}" y="${y}" width="38" height="${416 - y}" rx="4" class="${last ? 'hotb' : v === 5 ? 'flat' : 'b'}"/>`;
-  if (k % 4 === 0 || last) g += `<text x="${x + 19}" y="466" class="yr">${1997 + k}</text>`; });
-g += `<text x="${90 + 15 * 53}" y="${20 + 4 * 44 - 22}" class="ann">5 for 13 years (2012–2024)</text>`;
-g += `<text x="${90 + 28 * 53 + 38}" y="80" class="ann hotT" text-anchor="end">2025: 2 · bridge closed</text><line x1="${90 + 28 * 53 + 19}" x2="${90 + 28 * 53 + 19}" y1="96" y2="${20 + 7 * 44 - 10}" class="hotL"/>`;
+// G-11-008 superstructure at each inspection (NBI DATE_OF_INSPECT_090 / item 59), public
+const insp = [['1995-08',6],['1997-07',7],['1999-06',7],['2001-06',7],['2003-06',7],['2005-06',7],['2007-06',7],['2009-06',7],['2011-06',5],['2013-06',5],['2015-06',5],['2017-06',5],['2019-06',5],['2021-06',5],['2024-04',2]];
+const H = document.getElementById('hist'), yr = d => +d.slice(0,4) + (+d.slice(5) - 1) / 12, x0 = 1995, x1 = 2025, X = d => 90 + (yr(d) - x0) / (x1 - x0) * 1500, Y = v => 20 + (9 - v) * 40;
+let g = ''; [9, 7, 5, 3, 0].forEach(v => { g += `<line x1="70" x2="1640" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="40" y="${Y(v) + 8}" class="ax">${v}</text>`; });
+[1995, 2000, 2005, 2010, 2015, 2020, 2025].forEach(y => { g += `<text x="${90 + (y - x0) / (x1 - x0) * 1500}" y="${Y(0) + 46}" class="yr">${y}</text>`; });
+g += `<path d="${insp.map(([d, v], k) => (k ? 'L' : 'M') + X(d) + ' ' + Y(v)).join(' ')}" class="ln"/>`;
+insp.forEach(([d, v], k) => { const c = v === 2 ? 'dh' : (k >= 8 ? 'd5' : 'd'); g += `<circle cx="${X(d)}" cy="${Y(v)}" r="${v === 2 ? 13 : 10}" class="${c}"/>`; });
+g += `<text x="${X('2016-06')}" y="${Y(5) - 30}" class="ann" text-anchor="middle">6 inspections in a row: 5</text>`;
+g += `<text x="${X('2024-04') - 24}" y="${Y(2) + 10}" class="ann hotT" text-anchor="end">April 2024: 2 · closed</text>`;
+g += `<text x="${X('1996-06')}" y="${Y(0) - 14}" class="sm">Each dot is one inspection, every 2 years</text>`;
 H.innerHTML = g;
 // pilot map: District 4 (NBI HIGHWAY_DISTRICT_002 = 04); t=2 hidden decay, t=1 district, 0 other
 document.getElementById('pmap').innerHTML = window.PILOT.map(([x, y, t]) => `<circle cx="${x}" cy="${y}" r="${t === 2 ? 5 : t ? 2.6 : 1.8}" class="t${t}"/>`).join('');
