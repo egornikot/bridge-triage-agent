@@ -17,7 +17,8 @@ engineer approves. Grok reads; plain Python rules make the safety decisions.
    - **B** (phantom closure): a repair work order was closed and the next rating on that component still fell.
    - **C**: county flood in the last two years, bridge over water with scour/channel risk, no debris or shoring work order since.
    - **Words vs rating**: inspector calls a component Critical/Severe while it is rated Fair or better.
-   - **Data freshness**: report contradicts the federal file, file lags the report, rerating requested, inspection overdue.
+   - **Data freshness**: report contradicts the federal file, file lags the report, rerating requested, inspection overdue,
+     or the report requires a weight-limit posting the federal file does not show (this one forces the Immediate tier).
 4. **Rank**: severity, deterioration, storms/scour (incl. live USGS gauges), traffic/detour, crew and season, cost and funding.
 5. **Act**: draft work order with crew or contractor, timing window and cost; engineer approves; audit log.
 

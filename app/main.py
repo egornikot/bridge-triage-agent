@@ -293,7 +293,7 @@ Every score is the sum of six factors. Every weight is visible; an engineer can 
 | **Crew and season** | contract-only work +5 (order now), winter-blocked +2 (book for Apr 1) | Crew calendar, Dec 1–Mar 31 rule |
 | **Cost and funding** | urgent work with no MassDOT project +2/+4 | 2026 bid prices, MassDOT project table |
 
-**Tiers.** *Immediate*: a Critical finding, Immediate urgency, or an inspector's HIGH rerating request.
+**Tiers.** *Immediate*: a Critical finding, Immediate urgency, an inspector's HIGH rerating request, or a weight-limit posting the report requires but the federal file does not show.
 *Spring window*: Severe or ASAP findings. *Next budget cycle*: the rest.
 
 **Checks.**
