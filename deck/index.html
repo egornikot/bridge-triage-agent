@@ -94,18 +94,18 @@
 
   <section class="slide" data-title="Data checks" data-max-words="40">
     <div class="kicker"><span>06 · Data handling</span></div>
-    <h2 class="title">Every flag passes five data checks.</h2>
+    <h2 class="title">Every flag goes through five data steps.</h2>
     <div class="body" style="top:380px">
       <div class="flow5">
         <div class="st"><div class="c"><svg viewBox="0 0 64 64"><path d="M26 38a10 10 0 0 0 14 0l8-8a10 10 0 0 0-14-14l-3 3M38 26a10 10 0 0 0-14 0l-8 8a10 10 0 0 0 14 14l3-3"/></svg></div><p class="k">Join</p><p class="v">The right bridge</p></div>
-        <div class="st grok"><div class="c"><svg viewBox="0 0 64 64"><path d="M16 8h22l10 10v38H16z"/><path d="M24 28h18M24 36h18M24 44h12"/></svg></div><p class="k">Read</p><p class="v">Grok, text and scans</p></div>
-        <div class="st"><div class="c"><svg viewBox="0 0 64 64"><path d="M14 34l12 12 24-26"/></svg></div><p class="k">Verify</p><p class="v">Quote on the page</p></div>
+        <div class="st grok"><div class="c"><svg viewBox="0 0 64 64"><path d="M16 8h22l10 10v38H16z"/><path d="M24 28h18M24 36h18M24 44h12"/></svg></div><p class="k">Read</p><p class="v">Rules for text, Grok vision for scans</p></div>
+        <div class="st"><div class="c"><svg viewBox="0 0 64 64"><path d="M14 34l12 12 24-26"/></svg></div><p class="k">Cite</p><p class="v">Quote linked to its page</p></div>
         <div class="st"><div class="c"><svg viewBox="0 0 64 64"><path d="M8 32 32 8h22v22L30 54z"/><circle cx="44" cy="18" r="4"/></svg></div><p class="k">Label</p><p class="v">Public or mock</p></div>
         <div class="st"><div class="c"><svg viewBox="0 0 64 64"><path d="M14 8h36v48H14z"/><path d="M22 22h20M22 32h20M22 42h12"/></svg></div><p class="k">Log</p><p class="v">Who, when, model</p></div>
       </div>
     </div>
     <div class="foot"><span>12 shared bridge numbers resolved</span></div>
-    <aside class="notes">1:15–1:30. How we handle data. Join: one report number can cover several structures, so we join on BR. DEPT. NO. plus BIN; 12 such cases in the 200 resolved. Read: Grok reads text pages, and scans through vision. Verify: any quote not found on its PDF page is dropped. Label: every flag says public data, mock data or both. Log: every decision stores the engineer, time, model and rules version.</aside>
+    <aside class="notes">1:15–1:30. How we handle data. Join: one report number can cover several structures, so we join on BR. DEPT. NO. plus BIN; 12 such cases in the 200 resolved. Read: a rules parser reads the digital reports; Grok vision reads the scanned ones, and Grok writes the briefs and answers. Cite: every finding keeps its quote and a link to the PDF page; on the Grok path, a quote not found on the page is dropped. Label: every flag says public data, mock data or both. Log: every decision stores the engineer, time, model and rules version.</aside>
   </section>
 
   <section class="slide" data-title="Sources" data-max-words="40">
@@ -120,18 +120,18 @@
     <aside class="notes">1:30–1:40. What goes in. Public data: 200 bridges from the 2025 federal inventory with ratings back to 1992, 553 real MassDOT bid prices, NOAA storm records and 9 real inspection reports, including Ashfield. Mock data from the organisers: 100 inspection reports, 10 of them scanned, about 3,000 work orders and crew calendars. The demo shows the same labels. A flag that touches mock data is never shown as public.</aside>
   </section>
 
-  <section class="slide" data-title="Not a chatbot">
+  <section class="slide" data-title="Not a chatbot" data-max-words="40">
     <div class="kicker"><span>08 · Why trust it</span></div>
-    <h2 class="title">Every claim is checked, then signed.</h2>
+    <h2 class="title">Every claim links to its page, then a person signs.</h2>
     <div class="body" style="top:360px">
       <div class="vs">
         <p class="h">Chatbot</p><p class="h hi">Drawbridge</p>
-        <p class="no">Skims a PDF</p><p class="yes">Reads every page</p>
-        <p class="no">Can invent a quote</p><p class="yes">Quote must match the page</p>
+        <p class="no">Skims a PDF</p><p class="yes">Reads every page, scans with Grok vision</p>
+        <p class="no">Can invent a quote</p><p class="yes">Quote from the page, linked to the page</p>
         <p class="no">Decides alone</p><p class="yes">Engineer signs, logged</p>
       </div>
     </div>
-    <aside class="notes">1:40–1:50. Why trust it. It reads every page, scans included. A quote that is not on the page is dropped. Nothing happens until an engineer signs, and the log keeps who, when and which model.</aside>
+    <aside class="notes">1:40–1:50. Why trust it. It reads every page; scans go through Grok vision. Every finding carries its quote and a link to the page it came from. Nothing happens until an engineer signs, and the log keeps who, when and which model.</aside>
   </section>
 
   <section class="slide" data-title="Demo">
