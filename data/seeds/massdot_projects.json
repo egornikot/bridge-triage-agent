@@ -1,0 +1,472 @@
+{
+ "projects": {
+  "A-13-001": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "A-13-014": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "A-13-027": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-03-052": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-016": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": [
+    {
+     "Project": "604173",
+     "Location": "BOSTON",
+     "Descriptn": "BOSTON- BRIDGE REPLACEMENT, B-16-016, NORTH WASHINGTON STREET OVER THE BOSTON INNER HARBOR",
+     "Proj_Type": "Bridge Replacement",
+     "Status": "CONSTRUCTION",
+     "EstimatedTotalContractCost": "182475951.73",
+     "ScheduledAdDate": "2017-09-16T00:00:00",
+     "DesignStatus": "Final Design",
+     "Program": "Bridge"
+    }
+   ]
+  },
+  "B-16-017": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": [
+    {
+     "Project": "605947",
+     "Location": "BOSTON - CHELSEA",
+     "Descriptn": "BOSTON- CHELSEA- CLEANING & PAINTING TO THE TOBIN BRIDGE, B-16-017=C-09-006, FROM PIER T1 TO C5 (PHASE III & VIII)",
+     "Proj_Type": "Painting - Structural",
+     "Status": "COMPLETE",
+     "EstimatedTotalContractCost": "43288086.35",
+     "ScheduledAdDate": "2011-03-26T00:00:00",
+     "DesignStatus": "Final Design",
+     "Program": "Bridge"
+    },
+    {
+     "Project": "605960",
+     "Location": "BOSTON - CHELSEA",
+     "Descriptn": "BOSTON- CHELSEA- CLEANING, PAINTING & REPAIRS OF TOBIN BRIDGE, B-16-017=C-09-006, FROM BENTS B11 TO B25",
+     "Proj_Type": "Painting - Structural",
+     "Status": "COMPLETE",
+     "EstimatedTotalContractCost": "23444846.25",
+     "ScheduledAdDate": "2016-03-12T00:00:00",
+     "DesignStatus": "Final Design",
+     "Program": "Bridge"
+    },
+    {
+     "Project": "605957",
+     "Location": "BOSTON - CHELSEA",
+     "Descriptn": "BOSTON- CHELSEA- DECK REHABILITATION ON TOBIN BRIDGE, B-16-017, FROM C4 TO C30 (PHASE VII) INCLUDING STRUCTURAL STEEL REPAIRS TO CHELSEA CROSS-GIRDERS & RELATED WORK TO EVERETT STREET ON-RAMP, CLEANING AND PAINTING, DRY STANDPIPE INSTALLATION",
+     "Proj_Type": "Bridge Reconstruction/Rehab",
+     "Status": "CONSTRUCTION",
+     "EstimatedTotalContractCost": "54594290.34",
+     "ScheduledAdDate": "2016-10-22T00:00:00",
+     "DesignStatus": "Final Design",
+     "Program": "Bridge"
+    },
+    {
+     "Project": "605959",
+     "Location": "BOSTON - CHELSEA",
+     "Descriptn": "BOSTON- CHELSEA- STRUCTURAL CLEANING & PAINTING, STEEL & CONCRETE REPAIRS ON TOBIN BRIDGE, B-16-017",
+     "Proj_Type": "Painting - Structural",
+     "Status": "DESIGN",
+     "EstimatedTotalContractCost": "98768803.2",
+     "ScheduledAdDate": "2023-01-07T00:00:00",
+     "DesignStatus": "Final Design",
+     "Program": "Bridge"
+    }
+   ]
+  },
+  "B-16-034": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": [
+    {
+     "Project": "600823",
+     "Location": "BOSTON",
+     "Descriptn": "BOSTON- BRIDGE REPLACEMENT, BR# B-16-034 SUMMER STREET OVER RESERVE CHANNEL",
+     "Proj_Type": "Bridge Replacement",
+     "Status": "DESIGN",
+     "EstimatedTotalContractCost": "0",
+     "ScheduledAdDate": "1997-05-03T00:00:00",
+     "DesignStatus": "Final Design",
+     "Program": "Bridge"
+    }
+   ]
+  },
+  "B-16-043": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-044": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-052": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": [
+    {
+     "Project": "606496",
+     "Location": "BOSTON",
+     "Descriptn": "BOSTON- BRIDGE REHABILITATION, B-16-052, BOWKER OVERPASS OVER MASS PIKE, MBTA/CSX, & IPSWICH STREET AND RAMPS (BINS 4FD, 4FG, 4FE, 4FF & 4FJ)",
+     "Proj_Type": "Bridge Reconstruction/Rehab",
+     "Status": "DESIGN",
+     "EstimatedTotalContractCost": "47570900",
+     "ScheduledAdDate": "2024-02-03T00:00:00",
+     "DesignStatus": "25% Design",
+     "Program": "Bridge"
+    }
+   ]
+  },
+  "B-16-061": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-068": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": [
+    {
+     "Project": "607670",
+     "Location": "BOSTON",
+     "Descriptn": "BOSTON- SUPERSTRUCTURE REPLACEMENT, B-16-067 (3GV), MAFFA WAY & B-16-068=S-17-027 (3GW), MYSTIC AVENUE OVER ORANGE & MBTA/BMRR ",
+     "Proj_Type": "Bridge Reconstruction/Rehab",
+     "Status": "DESIGN",
+     "EstimatedTotalContractCost": "49120633.5",
+     "ScheduledAdDate": "2022-07-30T00:00:00",
+     "DesignStatus": "25% Design",
+     "Program": "Bridge"
+    }
+   ]
+  },
+  "B-16-078": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-080": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": [
+    {
+     "Project": "608017",
+     "Location": "BOSTON",
+     "Descriptn": "BOSTON- DECK REPLACEMENT OF B-16-080, SHAWMUT AVENUE OVER NY, NH, H RAILROAD & MASS PIKE",
+     "Proj_Type": "Bridge Replacement",
+     "Status": "DESIGN",
+     "EstimatedTotalContractCost": "7500300",
+     "ScheduledAdDate": "2050-10-01T00:00:00",
+     "DesignStatus": "Approved",
+     "Program": "Bridge"
+    }
+   ]
+  },
+  "B-16-081": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-095": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-097": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-117": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-126": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-129": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-177": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": [
+    {
+     "Project": "30835",
+     "Location": "BOSTON - DEDHAM",
+     "Descriptn": "BOSTON- DEDHAM- BRIDGE REPLACEMENT, BR# B-16-177=D-05-006 ROUTE 109 (BRIDGE STREET/SPRING STREET) OVER THE CHARLES RIVER",
+     "Proj_Type": "Bridge Replacement",
+     "Status": "COMPLETE",
+     "EstimatedTotalContractCost": "0",
+     "ScheduledAdDate": "2001-05-12T00:00:00",
+     "DesignStatus": "Approved",
+     "Program": "Bridge"
+    }
+   ]
+  },
+  "B-16-181": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": [
+    {
+     "Project": "606902",
+     "Location": "BOSTON",
+     "Descriptn": "BOSTON- BRIDGE RECONSTRUCTION/REHAB, B-16-181, WEST ROXBURY PARKWAY OVER MBTA",
+     "Proj_Type": "Bridge Reconstruction/Rehab",
+     "Status": "DESIGN",
+     "EstimatedTotalContractCost": "6110960",
+     "ScheduledAdDate": "2024-03-02T00:00:00",
+     "DesignStatus": "Approved",
+     "Program": "Bridge"
+    }
+   ]
+  },
+  "B-16-365": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": [
+    {
+     "Project": "605509",
+     "Location": "BOSTON",
+     "Descriptn": "BOSTON- BRIDGE REPLACEMENT, B-16-365, BOWKER OVERPASS (RAMP H) OVER STORROW DRIVE",
+     "Proj_Type": "Bridge Replacement",
+     "Status": "COMPLETE",
+     "EstimatedTotalContractCost": "0",
+     "ScheduledAdDate": "2008-02-01T00:00:00",
+     "DesignStatus": "Initial",
+     "Program": "Bridge"
+    },
+    {
+     "Project": "606448",
+     "Location": "BOSTON",
+     "Descriptn": "BOSTON- PARTIAL DECK REPLACEMENT & SUPERSTRUCTURE REPAIRS, B-16-365, BOWKER OVERPASS OVER BEACON STREET, COMMONWEALTH AVE & MUDDY RIVER",
+     "Proj_Type": "Structures Maintenance",
+     "Status": "COMPLETE",
+     "EstimatedTotalContractCost": "13662606.43",
+     "ScheduledAdDate": "2013-09-14T00:00:00",
+     "DesignStatus": "Final Design",
+     "Program": "Bridge"
+    },
+    {
+     "Project": "606728",
+     "Location": "BOSTON",
+     "Descriptn": "BOSTON- BRIDGE REPLACEMENT B-16-365, STORROW DRIVE OVER BOWKER RAMPS",
+     "Proj_Type": "Bridge Replacement",
+     "Status": "DESIGN",
+     "EstimatedTotalContractCost": "95700000",
+     "ScheduledAdDate": "2027-01-23T00:00:00",
+     "DesignStatus": "Approved",
+     "Program": "Bridge"
+    }
+   ]
+  },
+  "B-16-385": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-457": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-558": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-562": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-586": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-590": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-596": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-611": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-645": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-649": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-659": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-667": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-16-671": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "B-28-004": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "C-01-031": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": [
+    {
+     "Project": "610776",
+     "Location": "CAMBRIDGE",
+     "Descriptn": "CAMBRIDGE- SUPERSTRUCTURE REPLACEMENT, C-01-031, US ROUTE 3/ROUTE 16/ROUTE 2 OVER MBTA REDLINE",
+     "Proj_Type": "Bridge Reconstruction/Rehab",
+     "Status": "DESIGN",
+     "EstimatedTotalContractCost": "11889564.6",
+     "ScheduledAdDate": "2024-12-28T00:00:00",
+     "DesignStatus": "Approved",
+     "Program": "Bridge"
+    }
+   ]
+  },
+  "C-01-039": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "C-10-003": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "C-15-003": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "C-18-036": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "C-20-004": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": [
+    {
+     "Project": "609082",
+     "Location": "CONWAY",
+     "Descriptn": "CONWAY- BRIDGE REPLACEMENT, C-20-004, NORTH POLAND ROAD OVER POLAND BROOK",
+     "Proj_Type": "Bridge Replacement",
+     "Status": "DESIGN",
+     "EstimatedTotalContractCost": "3284850",
+     "ScheduledAdDate": "2024-02-17T00:00:00",
+     "DesignStatus": "Approved",
+     "Program": "Bridge"
+    }
+   ]
+  },
+  "H-05-010": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "N-05-009": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "N-08-005": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "N-14-007": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": [
+    {
+     "Project": "612226",
+     "Location": "NORTH ADAMS",
+     "Descriptn": "NORTH ADAMS- SUPERSTRUCTURE REPAIRS, N-14-007, BROWN STREET OVER THE HOOSIC RIVER",
+     "Proj_Type": "Bridge Preservation",
+     "Status": "DESIGN",
+     "EstimatedTotalContractCost": "945191.5",
+     "ScheduledAdDate": "2050-10-02T00:00:00",
+     "DesignStatus": "100% Design",
+     "Program": "Bridge"
+    }
+   ]
+  },
+  "P-10-060": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "P-10-065": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "S-03-002": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "S-10-034": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "S-17-009": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "S-17-011": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "S-17-012": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": [
+    {
+     "Project": "11600",
+     "Location": "SOMERVILLE",
+     "Descriptn": "SOMERVILLE- 3 BRIDGE REPLACEMENTS, BR# S-17-012 CEDAR STREET ,BR# S-17-008 SCHOOL STREET, BR# S-17-006 WALNUT ST. OVER THE MBTA",
+     "Proj_Type": "Bridge Replacement",
+     "Status": "DESIGN",
+     "EstimatedTotalContractCost": "0",
+     "ScheduledAdDate": "1996-10-12T00:00:00",
+     "DesignStatus": "Final Design",
+     "Program": "Bridge"
+    }
+   ]
+  },
+  "S-17-019": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "S-17-036": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "S-17-039": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": [
+    {
+     "Project": "605519",
+     "Location": "SOMERVILLE",
+     "Descriptn": "SOMERVILLE- DECK & SUBSTRUCTURE REPAIRS, S-17-039, ROUTE 28 OVER WASHINGTON STREET (MCCARTHY OVERPASS) ",
+     "Proj_Type": "Bridge Reconstruction/Rehab",
+     "Status": "COMPLETE",
+     "EstimatedTotalContractCost": "14246086.93",
+     "ScheduledAdDate": "2011-09-24T00:00:00",
+     "DesignStatus": "Final Design",
+     "Program": "Bridge"
+    }
+   ]
+  },
+  "S-26-015": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "W-09-009": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "W-22-007": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  },
+  "A-13-020": {
+   "source": "MassDOT project table (live query, Dec 5, 2026)",
+   "projects": []
+  }
+ },
+ "_note": "Results of live queries to the MassDOT ProjectTable FeatureServer, Dec 5, 2026 (PUBLIC). Delete an entry to re-query."
+}

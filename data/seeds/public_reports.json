@@ -1,0 +1,30 @@
+[
+ {
+  "file": "ashfield_apple_valley_upper_clesson_brook_2025.pdf",
+  "cycle": "current", "provenance": "PUBLIC",
+  "extracted_by": "cached extraction, hand-verified against the PDF (run with XAI_API_KEY to re-extract with Grok)",
+  "bdept": "A-13-020", "bin": "0FM", "date": "2025-07-07", "type": "routine",
+  "ratings": {"deck": "7", "super": "4", "sub": "4", "channel": "4"},
+  "rerating": {"recommended": true, "priority": "HIGH", "page": 2,
+               "reason": "Severe section loss at beam 1, south end since last rating."},
+  "findings": [
+   {"n": 1, "component": "SUPER", "element": "Beams/girders",
+    "description": "Section loss at beam 1, south end; inspector recommends HIGH-priority rerating",
+    "qty": 1, "unit": "EA", "severity": "Severe", "urgency": "ASAP", "page": 4,
+    "quote": "Beam 1, at the south end, there is section loss. See sketch 2 and photo 4."},
+   {"n": 2, "component": "SUB", "element": "Abutment/footing (scour)",
+    "description": "South footing exposed full length with isolated undermining",
+    "qty": null, "unit": null, "severity": "Severe", "urgency": "Prioritize", "page": 5,
+    "quote": "The south footing is exposed, full length with isolated areas of undermining."},
+   {"n": 3, "component": "CHANNEL", "element": "Channel scour",
+    "description": "South third of channel scoured along the south abutment, up to 6 ft deep",
+    "qty": null, "unit": null, "severity": "Moderate", "urgency": "Prioritize", "page": 6,
+    "quote": "The south 1/3 of the channel has scoured out along the south abutment, up to 6' deep"},
+   {"n": 4, "component": "DECK", "element": "Railing",
+    "description": "Bent railing post",
+    "qty": 1, "unit": "EA", "severity": "Minor", "urgency": "Schedule", "page": 4,
+    "quote": "At the east railing the north post is bent to south. See photo 3."}
+  ],
+  "recommendations": []
+ }
+]

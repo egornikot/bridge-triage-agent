@@ -32,3 +32,11 @@ Every result is labelled PUBLIC, DERIVED or SIMULATED.
 
 > **Disclaimer:** Hackathon exercise using public and simulated data. Not an official MassDOT inspection or work order.
 > Simulated findings are not real conditions of real bridges.
+
+## Demo screenshots
+
+| Action list | Bridge detail | Draft work order |
+|---|---|---|
+| ![](docs/screenshots/1_action_list.png) | ![](docs/screenshots/2_bridge_detail.png) | ![](docs/screenshots/3_work_order.png) |
+
+Run without a Grok key: the digital reports are parsed directly, scans use their digital twin, and the real Ashfield report uses a hand-verified cached extraction (`data/seeds/`). Set `XAI_API_KEY` and run `python -m agent.extract --refresh` to re-read scans and town reports with Grok.

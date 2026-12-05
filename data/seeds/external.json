@@ -1,0 +1,35 @@
+{
+ "_note": "Snapshot of live public APIs taken 2026-12-05 so the demo runs offline. agent/external.py refreshes these when the network is available.",
+ "usgs": {
+  "01331500": {
+   "name": "North Branch Hoosic River at North Adams, MA (nearest gauge to Cheshire)",
+   "peak_cfs": 1030,
+   "peak_date": "2023-07-10",
+   "median_cfs": 68.65,
+   "latest_cfs": 84.4
+  }
+ },
+ "gauge_for_bdept": {
+  "C-10-003": "01331500",
+  "C-10-002": "01331500"
+ },
+ "massdot_layer": {},
+ "projects": {
+  "C-10-002": [
+   {
+    "Project": "608857",
+    "Descriptn": "CHESHIRE- BRIDGE REPLACEMENT, C-10-002, SAND MILL ROAD OVER DRY BROOK",
+    "Proj_Type": "Bridge Replacement",
+    "Status": "DESIGN",
+    "DesignStatus": "25% Design",
+    "EstimatedTotalContractCost": "1920762.38"
+   }
+  ]
+ },
+ "twins": {
+  "C-10-003": {
+   "bdept": "C-10-002",
+   "note": "Sand Mill Rd over the same Dry Brook. MassDOT bridge layer lists a new structure in 2025; project 608857 (bridge replacement, est. $1.92M)."
+  }
+ }
+}
