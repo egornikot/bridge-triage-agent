@@ -9,7 +9,7 @@
 
 ## The problem
 
-MassDOT District 6 alone has 772 bridges and about 436 inspection reports a year. Statewide, 465 bridges rated "Fair" have at least 25% of a main element in poor or severe condition, and they carry 18 million trips a day. Each one is inspected at least every two years, and each inspection is a PDF, some of them scans.
+MassDOT District 6 alone has 772 bridges and about 436 inspection reports a year. Statewide, 465 bridges rated "Fair" have at least 25% of a main element in poor or severe condition, and they carry 18 million trips a day. Each bridge is inspected at least every two years, and each inspection is a PDF, some of them scans.
 **Reports pile up faster than engineers can act on them.** An urgent finding can sit on page 3 of a PDF while the bridge carries 66,000 vehicles a day,
 and a bridge rated "Fair" can hide a beam with severe section loss. Missing one costs more than money: closures, detours and delayed projects.
 
