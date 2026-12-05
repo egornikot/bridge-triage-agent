@@ -181,7 +181,9 @@ def triage_bridge(sn: str, slot: dict) -> dict:
     score = min(100, round(sum(f["points"] * WEIGHTS[f["factor"]] for f in factors), 1))
 
     crit = any(f["severity"] == "Critical" or f["urgency"] == "Immediate" for f in findings if f["severity"] != "Minor")
-    if crit or rr_high:
+    # A weight limit the inspector requires but the federal file does not show is a public-safety gap.
+    posting_gap = any(x["title"].startswith("Report says posting required") for x in flags)
+    if crit or rr_high or posting_gap:
         tier = "Immediate"
     elif urgent or any(f["urgency"] == "ASAP" for f in findings):
         tier = "Spring window"
